@@ -185,7 +185,7 @@ export default function Nav() {
         <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0" onClick={closeAll}>
             <Logo className="h-6 w-6" />
-            <span className="font-display text-base sm:text-base font-light text-cv-ink">
+            <span className="font-display text-base sm:text-base font-normal text-cv-ink">
               Clear Vision <span className="hidden min-[380px]:inline">Optometry</span>
             </span>
           </Link>
@@ -234,7 +234,7 @@ export default function Nav() {
                       </ul>
                       {menu.feature && (
                         <div className="bg-cv-bg border-l border-cv-border p-5 flex flex-col">
-                          <p className="font-display text-lg font-light text-cv-ink leading-snug mb-2">{menu.feature.title}</p>
+                          <p className="font-display text-lg font-normal text-cv-ink leading-snug mb-2">{menu.feature.title}</p>
                           <p className="text-sm text-cv-ink-muted leading-relaxed flex-1">{menu.feature.body}</p>
                           <Link
                             href={menu.feature.href}

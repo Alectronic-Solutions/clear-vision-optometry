@@ -6,7 +6,7 @@ export default function ServicesSection() {
     <section id="services" className="bg-cv-surface border-b border-cv-border" aria-labelledby="services-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
         <div>
-          <h2 id="services-heading" className="font-display text-4xl lg:text-5xl font-light tracking-tight text-cv-ink">
+          <h2 id="services-heading" className="font-display text-4xl lg:text-5xl font-normal tracking-tight text-cv-ink">
             What we treat
           </h2>
           <p className="mt-4 text-base text-cv-ink-muted leading-relaxed max-w-sm">
@@ -18,7 +18,7 @@ export default function ServicesSection() {
           {services.map((s) => (
             <li key={s.slug} className="border-b border-cv-border-strong">
               <Link href={`/services/${s.slug}`} className="group grid sm:grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5">
-                <h3 className="font-display text-2xl font-light text-cv-ink group-hover:text-cv-teal group-hover:underline underline-offset-4 decoration-1">
+                <h3 className="font-display text-2xl font-normal text-cv-ink group-hover:text-cv-teal group-hover:underline underline-offset-4 decoration-1">
                   {s.title}
                 </h3>
                 <span className="text-sm text-cv-ink sm:pt-2 row-start-3 sm:row-start-auto">{s.duration}</span>

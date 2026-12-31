@@ -19,7 +19,7 @@ export default function InsuranceChecker() {
 
         {/* Header */}
         <div className="mb-8 pb-4 border-b border-cv-border">
-          <h2 className="font-display text-3xl font-light tracking-tight text-cv-ink">
+          <h2 className="font-display text-3xl font-normal tracking-tight text-cv-ink">
             Check your plan
           </h2>
           <p className="text-base text-cv-ink-muted mt-2">
@@ -69,7 +69,7 @@ export default function InsuranceChecker() {
                     <dt className="text-sm text-cv-ink-muted mb-2">
                       Exam copay
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       {selected.examCopay === 0 ? "Free" : `$${selected.examCopay}`}
                     </dd>
                   </div>
@@ -77,7 +77,7 @@ export default function InsuranceChecker() {
                     <dt className="text-sm text-cv-ink-muted mb-2">
                       Frames
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       ${selected.frameAllowance}
                     </dd>
                   </div>
@@ -85,7 +85,7 @@ export default function InsuranceChecker() {
                     <dt className="text-sm text-cv-ink-muted mb-2">
                       Contacts
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       ${selected.contactAllowance}
                     </dd>
                   </div>

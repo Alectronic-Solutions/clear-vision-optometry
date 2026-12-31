@@ -9,7 +9,7 @@ export default function DoctorsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-10 lg:mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="doctors-heading" className="font-display text-3xl lg:text-4xl font-light text-cv-ink">
+            <h2 id="doctors-heading" className="font-display text-3xl lg:text-4xl font-normal text-cv-ink">
               Your two doctors
             </h2>
           </div>
@@ -36,7 +36,7 @@ export default function DoctorsSection() {
 
                 <div className="flex flex-col gap-4 p-5 sm:p-6 flex-1">
                   <div>
-                    <h3 className="font-display text-2xl font-light text-cv-ink leading-tight">{doc.name}</h3>
+                    <h3 className="font-display text-2xl font-normal text-cv-ink leading-tight">{doc.name}</h3>
                   </div>
 
                   <p className="text-base text-cv-ink font-medium">{doc.focus}</p>

@@ -7,7 +7,7 @@ export default function MapContactSection() {
     <section id="contact" className="py-16 lg:py-24 bg-cv-bg border-t border-cv-border" aria-labelledby="contact-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16">
         <div>
-          <h2 id="contact-heading" className="font-display text-4xl lg:text-5xl font-light tracking-tight text-cv-ink">
+          <h2 id="contact-heading" className="font-display text-4xl lg:text-5xl font-normal tracking-tight text-cv-ink">
             {clinic.street}, {clinic.city}
           </h2>
           <p className="mt-4 text-base text-cv-ink-muted leading-relaxed max-w-md">

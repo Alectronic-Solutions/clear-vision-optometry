@@ -10,7 +10,7 @@ export default function FAQSection() {
     <section id="faq" className="py-16 lg:py-28 bg-cv-surface" aria-labelledby="faq-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-10 lg:mb-16">
-          <h2 id="faq-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-cv-ink">
+          <h2 id="faq-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-cv-ink">
             Common questions
           </h2>
         </div>

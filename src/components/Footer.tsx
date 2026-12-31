@@ -31,7 +31,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2 mb-3">
               <Logo className="h-5 w-5" />
-              <span className="font-display text-lg font-light text-cv-ink">{clinic.name}</span>
+              <span className="font-display text-lg font-normal text-cv-ink">{clinic.name}</span>
             </Link>
             <p className="text-sm text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
               Independent optometry in San Francisco. Eye exams, medical eye care, and designer eyewear.

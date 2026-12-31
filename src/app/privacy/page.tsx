@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <Link href="/" className="text-sm text-cv-ink-muted hover:text-cv-teal transition-colors">
         Back to home
       </Link>
-      <h1 className="font-display text-3xl sm:text-4xl font-light text-cv-ink mt-8 mb-2">Privacy Policy</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-normal text-cv-ink mt-8 mb-2">Privacy Policy</h1>
       <p className="text-sm text-cv-ink-muted mb-10">Last updated: June 2026</p>
 
       <div className="space-y-8 text-sm text-cv-ink-muted leading-relaxed">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Geist, Geist_Mono, Jost } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import Nav from "@/components/Nav";
@@ -22,8 +22,8 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
   display: "swap",
 });
@@ -59,7 +59,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} antialiased`}
     >
       <body className="min-h-dvh flex flex-col bg-cv-bg text-cv-ink pb-14 sm:pb-0">
         <a
@@ -89,7 +89,7 @@ export default function RootLayout({
             "--chat-line": "rgb(14 17 23 / 0.22)",
             "--chat-radius": "0px",
             "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
-            "--chat-head-font": "var(--font-fraunces), Georgia, serif",
+            "--chat-head-font": "var(--font-jost), system-ui, sans-serif",
             "--chat-lift": "3.7rem",
           }}
         />

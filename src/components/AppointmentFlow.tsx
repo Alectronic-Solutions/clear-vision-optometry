@@ -227,7 +227,7 @@ export default function AppointmentFlow() {
         {confirmed ? (
           <div className="max-w-xl border border-cv-teal bg-cv-surface p-6 sm:p-10">
             <p className="text-sm text-cv-teal mb-4">Demo only: nothing was sent</p>
-            <h2 id="book-heading" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-light text-cv-ink mb-6 focus:outline-none">
+            <h2 id="book-heading" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-normal text-cv-ink mb-6 focus:outline-none">
               That&apos;s the whole form, {selections.name.trim().split(" ")[0]}.
             </h2>
             <dl className="space-y-3 text-sm text-cv-ink-muted">
@@ -264,7 +264,7 @@ export default function AppointmentFlow() {
         ) : (
           <>
             <div className="mb-8 pb-4 border-b border-cv-green-border">
-              <h2 id="book-heading" className="font-display text-3xl lg:text-4xl font-light tracking-tight text-cv-ink mt-2">
+              <h2 id="book-heading" className="font-display text-3xl lg:text-4xl font-normal tracking-tight text-cv-ink mt-2">
                 Book your exam
               </h2>
               <ol className="mt-5 grid grid-cols-4 gap-2" aria-label="Booking progress">
@@ -385,7 +385,7 @@ export default function AppointmentFlow() {
                               }`}
                             >
                               <span className="block text-sm opacity-80">{formatDate(day, { weekday: "short" })}</span>
-                              <span className="block text-lg font-light leading-tight">{formatDate(day, { day: "numeric" })}</span>
+                              <span className="block text-lg font-normal leading-tight">{formatDate(day, { day: "numeric" })}</span>
                               <span className="block text-sm opacity-80">{formatDate(day, { month: "short" })}</span>
                             </button>
                           ))}

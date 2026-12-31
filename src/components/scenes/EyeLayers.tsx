@@ -30,7 +30,7 @@ export default function EyeLayers({ focus, title }: { focus: EyePart[]; title: s
         </div>
       </div>
       <div>
-        <h2 className="font-display text-3xl font-light text-cv-ink mb-5">{title}</h2>
+        <h2 className="font-display text-3xl font-normal text-cv-ink mb-5">{title}</h2>
         <ul className={css.list}>
           {PARTS.filter((p) => focus.includes(p.id)).map((p) => (
             <li key={p.id}>

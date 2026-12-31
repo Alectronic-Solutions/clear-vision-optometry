@@ -14,7 +14,7 @@ export default function PracticeIntro() {
           className="w-full h-full object-cover"
         />
         <div className="px-4 sm:px-6 lg:px-14 py-14 lg:py-24">
-          <h2 id="practice-heading" className="font-display text-4xl font-light leading-tight mb-5">
+          <h2 id="practice-heading" className="font-display text-4xl font-normal leading-tight mb-5">
             The exam and the glasses, under one roof
           </h2>
           <p className="text-base text-white/80 leading-relaxed mb-4 max-w-prose">

@@ -84,10 +84,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <div>
               <p className="text-sm text-cv-teal mb-3">
-                
                 {service.duration}
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl font-light text-cv-ink leading-[1.05] tracking-tight mb-5">
+              <h1 className="font-display text-4xl sm:text-5xl font-normal text-cv-ink leading-[1.05] tracking-tight mb-5">
                 {service.title}
               </h1>
               <p className="text-base sm:text-lg text-cv-ink-muted leading-relaxed mb-8">{service.intro[0]}</p>
@@ -136,11 +135,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             </p>
           ))}
 
-          <h2 className="font-display text-2xl sm:text-3xl font-light text-cv-ink mb-6">What to expect</h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-cv-ink mb-6">What to expect</h2>
           <ol className="border-t border-cv-border mb-14">
             {service.steps.map((step, i) => (
               <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 py-5 border-b border-cv-border">
-                <span className="font-display text-2xl font-light text-cv-teal leading-none pt-0.5" aria-hidden="true">
+                <span className="font-display text-2xl font-normal text-cv-teal leading-none pt-0.5" aria-hidden="true">
                   {i + 1}
                 </span>
                 <div>
@@ -151,10 +150,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             ))}
           </ol>
 
-          <h2 className="font-display text-2xl sm:text-3xl font-light text-cv-ink mb-6">Who it&apos;s for</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-cv-ink mb-6">Who it&apos;s for</h2>
+          <ul className="mb-4 border-t border-cv-border sm:columns-2 sm:gap-10">
             {service.whoFor.map((w) => (
-              <li key={w} className="flex gap-3 border border-cv-border bg-cv-surface p-4 text-sm text-cv-ink leading-snug">
+              <li key={w} className="flex break-inside-avoid gap-3 border-b border-cv-border py-4 text-base text-cv-ink leading-snug">
                 <svg viewBox="0 0 16 16" className="w-4 h-4 shrink-0 mt-0.5 text-cv-teal" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M3 8.5l3 3 7-7" />
                 </svg>
@@ -200,7 +199,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
 
           <div className="bg-cv-ink text-white p-5">
-            <p className="font-display text-xl font-light mb-2">Ready to book?</p>
+            <p className="font-display text-xl font-normal mb-2">Ready to book?</p>
             <p className="text-sm text-white/75 mb-4">Pick a time online in about a minute, or call and we&apos;ll find a slot for you.</p>
             <Link
               href="/#book"
@@ -215,25 +214,25 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {/* Related */}
       <section className="bg-cv-surface border-t border-cv-border" aria-labelledby="related-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
-          <h2 id="related-heading" className="font-display text-2xl sm:text-3xl font-light text-cv-ink mb-8">
+          <h2 id="related-heading" className="font-display text-2xl sm:text-3xl font-normal text-cv-ink mb-8">
             Other services
           </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <ul className="border-t border-cv-border">
             {related.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group block">
-                  <div className="aspect-3/2 overflow-hidden bg-cv-bg mb-4">
+              <li key={s.slug} className="border-b border-cv-border">
+                <Link href={`/services/${s.slug}`} className="group grid grid-cols-[6rem_1fr] items-center gap-5 py-4 sm:grid-cols-[10rem_1fr_1.4fr] sm:gap-8">
+                  <div className="row-span-2 aspect-3/2 overflow-hidden bg-cv-bg sm:row-span-1">
                     <Photo
                       src={s.image}
                       widths={[640, 1280]}
                       aspect={[3, 2]}
                       alt=""
-                      sizes="(min-width: 640px) 33vw, 100vw"
+                      sizes="160px"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="text-base font-semibold text-cv-ink group-hover:text-cv-teal transition-colors">{s.title}</h3>
-                  <p className="text-sm text-cv-ink-muted mt-1">{s.summary}</p>
+                  <h3 className="self-end font-display text-xl text-cv-ink group-hover:text-cv-teal transition-colors sm:self-center sm:text-2xl">{s.title}</h3>
+                  <p className="self-start text-sm text-cv-ink-muted sm:self-center sm:text-base">{s.summary}</p>
                 </Link>
               </li>
             ))}

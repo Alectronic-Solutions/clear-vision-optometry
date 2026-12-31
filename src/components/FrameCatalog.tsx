@@ -112,7 +112,7 @@ function SizeModal({ frame, onClose }: { frame: Frame; onClose: () => void }) {
       <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h3 id="size-title" className="font-display text-2xl font-light">
+            <h3 id="size-title" className="font-display text-2xl font-normal">
               {frame.name} by {frame.brand}
             </h3>
             <p className="text-base text-cv-ink-muted">{frame.color}, ${frame.price}</p>
@@ -285,7 +285,7 @@ export default function FrameCatalog() {
       <section id="frames" className="py-16 lg:py-24 bg-cv-bg" aria-labelledby="frames-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="mb-8 max-w-2xl" id="brands">
-            <h2 id="frames-heading" className="font-display text-4xl lg:text-5xl font-light tracking-tight text-cv-ink">
+            <h2 id="frames-heading" className="font-display text-4xl lg:text-5xl font-normal tracking-tight text-cv-ink">
               {frames.length} frames to try on
             </h2>
             <p className="text-base text-cv-ink-muted mt-4 leading-relaxed">
