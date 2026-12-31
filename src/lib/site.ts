@@ -11,7 +11,6 @@ export const clinic = {
   city: "San Francisco",
   region: "CA",
   postalCode: "94102",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=123+Vision+Blvd+San+Francisco+CA+94102",
   timeZone: "America/Los_Angeles",
 } as const;
 

@@ -175,10 +175,7 @@ export default function Nav() {
             )}
           </p>
           <div className="flex items-center gap-6">
-            <a href={clinic.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-              {clinic.street}, {clinic.city}
-              <span className="sr-only"> (opens Google Maps in a new tab)</span>
-            </a>
+            <span>{clinic.street}, {clinic.city}</span>
           </div>
         </div>
       </div>
