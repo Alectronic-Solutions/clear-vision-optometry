@@ -79,7 +79,7 @@ export default function RootLayout({
           greeting="Hi! I can help with exams, insurance, frames and hours. What do you need?"
           starters={["What does my first exam include?", "When should my child's eyes be checked?", "I see new floaters. What now?"]}
           base={BASE_PATH}
-          pages={{ "/#book": "the booking form", "/#insurance": "the insurance section", "/#frames": "the frames", "/#contact": "the address and hours" }}
+          pages={{ "/#book": "the booking form", "/#insurance": "the insurance section", "/#frames": "the frames", "/#contact": "the address and hours", "/services/comprehensive-eye-exams": "the Eye exams page", "/services/urgent-eye-care": "the Urgent eye care page" }}
           theme={{
             "--chat-main": "#0C6B8A",
             "--chat-on-main": "#FFFFFF",
