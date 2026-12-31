@@ -68,3 +68,10 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Rendered 3D scenes: the canvas sits exactly over the first picture and replaces it once a frame is drawn. */
+.scene-frames { position: relative; pointer-events: none; }
+.scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
+.scene-frames canvas { position: absolute; inset: 0; }
+.scene-frames:has(canvas[data-on]) img { visibility: hidden; }

@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { SceneFrames, type SceneHandle } from "./SceneFrames";
+import places from "./eye-labels.json";
 import { useScrollVar } from "@/lib/useScrollVar";
 import css from "./EyeLayers.module.css";
 
@@ -15,19 +17,28 @@ const PARTS: { id: EyePart; name: string; note: string }[] = [
   { id: "nerve", name: "Optic nerve", note: "Carries the picture to your brain." },
 ];
 
-/** The eye pulled apart front to back. The parts this visit looks at are picked out in teal. */
+const LAST = 15;
+
+/** The eye pulled apart front to back, one rendered picture per step (public/scenes/eye). The parts this visit looks at are named. */
 export default function EyeLayers({ focus, title }: { focus: EyePart[]; title: string }) {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  useScrollVar(track, scene, "passing");
+  const frames = useRef<SceneHandle>(null);
+  const onProgress = useCallback((p: number) => frames.current?.to(p * LAST), []);
+  useScrollVar(track, scene, "passing", onProgress);
+  // Without motion the eye is simply shown open.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) frames.current?.to(LAST, true);
+  }, []);
   return (
     <div ref={track} className={css.wrap}>
       <div ref={scene} className={css.view} aria-hidden="true">
-        <div className={css.world}>
-          {PARTS.map((p, i) => (
-            <div key={p.id} className={css.disc} data-part={p.id} data-on={focus.includes(p.id) || undefined} style={{ "--i": i } as React.CSSProperties} />
-          ))}
-        </div>
+        <SceneFrames handle={frames} dir="eye" count={LAST + 1} phoneStep={1} width={900} height={580} />
+        {PARTS.map((p, i) =>
+          focus.includes(p.id) ? (
+            <span key={p.id} className={css.tag} data-high={i % 2 === 0 || undefined} style={{ left: `${places[i][0] * 100}%`, top: `${places[i][1] * 100}%` }}>{p.name}</span>
+          ) : null
+        )}
       </div>
       <div>
         <h2 className="font-display text-3xl font-normal text-cv-ink mb-5">{title}</h2>
@@ -38,7 +49,7 @@ export default function EyeLayers({ focus, title }: { focus: EyePart[]; title: s
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-cv-ink-muted">Drawing not to scale. Front of the eye is on the left.</p>
+        <p className="mt-4 text-sm text-cv-ink-muted">Model not to scale. Front of the eye is on the left.</p>
       </div>
     </div>
   );
