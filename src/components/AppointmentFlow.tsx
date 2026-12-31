@@ -21,11 +21,11 @@ interface Selections {
 }
 
 const reasons: { id: Reason; label: string; prompt: string; duration: string; badge: string | null }[] = [
-  { id: "comprehensive", label: "Comprehensive Eye Exam", prompt: "Annual check-up or new glasses prescription", duration: "60", badge: "Most common" },
-  { id: "contact-fitting", label: "Exam + Contact Lens Fitting", prompt: "New to contacts, or updating your lenses", duration: "75", badge: null },
-  { id: "pediatric", label: "Children's Eye Exam", prompt: "For kids 6 months and older", duration: "40", badge: null },
-  { id: "medical", label: "Medical Eye Visit", prompt: "Red eye, dry eye, glaucoma check, or a new symptom", duration: "30", badge: null },
-  { id: "follow-up", label: "Follow-up Visit", prompt: "Checking in after a recent exam or treatment", duration: "20", badge: "Existing patients" },
+  { id: "comprehensive", label: "Full eye exam", prompt: "Annual check-up or new glasses prescription", duration: "60", badge: null },
+  { id: "contact-fitting", label: "Exam and contact lens fitting", prompt: "New to contacts, or updating your lenses", duration: "75", badge: null },
+  { id: "pediatric", label: "Children's eye exam", prompt: "For kids 6 months and older", duration: "40", badge: null },
+  { id: "medical", label: "Medical eye visit", prompt: "Red eye, dry eye, glaucoma check, or a new symptom", duration: "30", badge: null },
+  { id: "follow-up", label: "Follow-up visit", prompt: "Checking in after a recent exam or treatment", duration: "20", badge: null },
 ];
 
 const stepLabels: Record<Step, string> = {
@@ -85,7 +85,7 @@ function CalendarPanel({
         >
           ←
         </button>
-        <p className="text-[11px] font-mono tracking-widest uppercase text-cv-ink" aria-live="polite">
+        <p className="text-sm text-cv-ink" aria-live="polite">
           {monthLabel}
         </p>
         <button
@@ -94,13 +94,13 @@ function CalendarPanel({
           aria-label="Next month"
           className="cursor-pointer w-9 h-9 flex items-center justify-center text-cv-ink-muted hover:text-cv-ink"
         >
-          →
+         
         </button>
       </div>
 
       <div className="grid grid-cols-7 mb-1" aria-hidden="true">
         {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-          <div key={i} className="text-center text-[10px] font-mono text-cv-ink-muted py-1">
+          <div key={i} className="text-center text-sm text-cv-ink-muted py-1">
             {d}
           </div>
         ))}
@@ -122,7 +122,7 @@ function CalendarPanel({
               aria-label={`${label}, ${isAvailable ? "available" : "unavailable"}`}
               aria-pressed={isSelected}
               aria-current={dateStr === todayKey ? "date" : undefined}
-              className={`text-[11px] font-mono h-8 w-full flex items-center justify-center transition-colors ${
+              className={`text-sm h-8 w-full flex items-center justify-center transition-colors ${
                 isSelected
                   ? "bg-cv-teal text-white cursor-pointer"
                   : isAvailable
@@ -138,7 +138,7 @@ function CalendarPanel({
 
       <div className="mt-4 pt-3 border-t border-cv-border flex items-center gap-2">
         <span className="w-2 h-2 bg-cv-teal" aria-hidden="true" />
-        <span className="text-[10px] font-mono text-cv-ink-muted uppercase tracking-wider">Available dates</span>
+        <span className="text-sm text-cv-ink-muted ">Available dates</span>
       </div>
     </div>
   );
@@ -226,21 +226,21 @@ export default function AppointmentFlow() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {confirmed ? (
           <div className="max-w-xl border border-cv-teal bg-cv-surface p-6 sm:p-10">
-            <p className="text-[10px] tracking-[0.3em] uppercase text-cv-teal mb-4">✓ Request received</p>
+            <p className="text-sm text-cv-teal mb-4">Demo only: nothing was sent</p>
             <h2 id="book-heading" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-light text-cv-ink mb-6 focus:outline-none">
-              See you soon, {selections.name.trim().split(" ")[0]}.
+              That&apos;s the whole form, {selections.name.trim().split(" ")[0]}.
             </h2>
-            <dl className="space-y-3 font-mono text-sm text-cv-ink-muted">
+            <dl className="space-y-3 text-sm text-cv-ink-muted">
               {selectedSlot && (
                 <>
                   <div>
-                    <dt className="text-[10px] tracking-widest uppercase mb-0.5">Date & Time</dt>
+                    <dt className="text-sm mb-0.5">Date and time</dt>
                     <dd className="text-cv-ink">
-                      {formatDate(selectedSlot.date, { weekday: "long", month: "long", day: "numeric" })} · {selectedSlot.time}
+                      {formatDate(selectedSlot.date, { weekday: "long", month: "long", day: "numeric" })}, {selectedSlot.time}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] tracking-widest uppercase mb-0.5">Doctor</dt>
+                    <dt className="text-sm mb-0.5">Doctor</dt>
                     <dd className="text-cv-ink">
                       {selections.doctor === "any" ? "First available optometrist" : `${getDoctor(selectedSlot.doctorId).name}, OD`}
                     </dd>
@@ -248,12 +248,12 @@ export default function AppointmentFlow() {
                 </>
               )}
               <div>
-                <dt className="text-[10px] tracking-widest uppercase mb-0.5">Visit Type</dt>
+                <dt className="text-sm mb-0.5">Visit</dt>
                 <dd className="text-cv-ink">{reasonLabel}</dd>
               </div>
             </dl>
-            <p className="text-xs text-cv-ink-muted mt-6 pt-6 border-t border-cv-border leading-relaxed">
-              We&apos;ll email {selections.email} to confirm within one business day. Please bring your insurance card,
+            <p className="text-sm text-cv-ink-muted mt-6 pt-6 border-t border-cv-border leading-relaxed">
+              This is a sample website, so no visit was booked and your details stayed in your browser. On a real site the clinic would email {selections.email} to confirm. For a real visit, bring your insurance card,
               current glasses or contacts, and a list of medications. Need to change something? Call{" "}
               <a href={clinic.phoneHref} className="text-cv-teal underline underline-offset-2">
                 {clinic.phone}
@@ -264,22 +264,21 @@ export default function AppointmentFlow() {
         ) : (
           <>
             <div className="mb-8 pb-4 border-b border-cv-green-border">
-              <p className="text-[10px] tracking-[0.3em] uppercase text-cv-teal mb-1">Appointments</p>
               <h2 id="book-heading" className="font-display text-3xl lg:text-4xl font-light tracking-tight text-cv-ink mt-2">
-                Schedule Your Exam
+                Book your exam
               </h2>
               <ol className="mt-5 grid grid-cols-4 gap-2" aria-label="Booking progress">
                 {([1, 2, 3, 4] as Step[]).map((n) => (
                   <li key={n} aria-current={n === step ? "step" : undefined}>
                     <div className={`h-1 ${n <= step ? "bg-cv-teal" : "bg-cv-border"}`} />
-                    <p className={`hidden sm:block mt-2 text-[10px] tracking-widest uppercase ${n === step ? "text-cv-ink" : "text-cv-ink-muted"}`}>
+                    <p className={`hidden sm:block mt-2 text-sm ${n === step ? "text-cv-ink" : "text-cv-ink-muted"}`}>
                       {n}. {stepLabels[n]}
                     </p>
                   </li>
                 ))}
               </ol>
-              <p aria-live="polite" className="sm:hidden mt-2 text-[11px] tracking-widest uppercase text-cv-ink">
-                Step {step} of 4 · {stepLabels[step]}
+              <p aria-live="polite" className="sm:hidden mt-2 text-sm text-cv-ink">
+                Step {step} of 4: {stepLabels[step]}
               </p>
             </div>
 
@@ -302,23 +301,23 @@ export default function AppointmentFlow() {
                             }`}
                           >
                             <span
-                              className={`w-16 shrink-0 flex flex-col items-center justify-center py-4 border-r font-mono transition-colors ${
+                              className={`w-16 shrink-0 flex flex-col items-center justify-center py-4 border-r transition-colors ${
                                 selected ? "bg-cv-teal text-white border-cv-teal" : "border-cv-border text-cv-ink-muted"
                               }`}
                             >
                               <span className="text-sm font-semibold leading-none">{r.duration}</span>
-                              <span className="text-[10px] mt-0.5">min</span>
+                              <span className="text-sm mt-0.5">min</span>
                             </span>
                             <span className="flex-1 px-4 sm:px-5 py-4">
                               <span className="flex flex-wrap items-start justify-between gap-2">
                                 <span className="text-sm font-medium text-cv-ink">{r.label}</span>
                                 {r.badge && (
-                                  <span className="shrink-0 text-[9px] tracking-widest uppercase font-mono text-cv-teal-dark border border-cv-teal/40 px-1.5 py-0.5">
+                                  <span className="shrink-0 text-sm text-cv-teal-dark border border-cv-teal/40 px-1.5 py-0.5">
                                     {r.badge}
                                   </span>
                                 )}
                               </span>
-                              <span className="block text-xs text-cv-ink-muted mt-1">{r.prompt}</span>
+                              <span className="block text-sm text-cv-ink-muted mt-1">{r.prompt}</span>
                             </span>
                           </button>
                         );
@@ -337,7 +336,7 @@ export default function AppointmentFlow() {
                           id: d.id as DoctorChoice,
                           title: `${d.name}, OD`,
                           sub: d.focus,
-                          note: `NPI ${d.npi}`,
+                          note: null,
                         })),
                       ].map((d) => {
                         const selected = selections.doctor === d.id;
@@ -352,8 +351,8 @@ export default function AppointmentFlow() {
                             }`}
                           >
                             <span className="block text-sm font-medium text-cv-ink">{d.title}</span>
-                            <span className="block text-xs text-cv-ink-muted mt-1">{d.sub}</span>
-                            {d.note && <span className="block font-mono text-[10px] text-cv-ink-muted mt-1">{d.note}</span>}
+                            <span className="block text-sm text-cv-ink-muted mt-1">{d.sub}</span>
+                            {d.note && <span className="block text-sm text-cv-ink-muted mt-1">{d.note}</span>}
                           </button>
                         );
                       })}
@@ -385,13 +384,13 @@ export default function AppointmentFlow() {
                                   : "bg-cv-surface border-cv-border text-cv-ink hover:border-cv-ink"
                               }`}
                             >
-                              <span className="block text-[10px] uppercase tracking-widest opacity-80">{formatDate(day, { weekday: "short" })}</span>
+                              <span className="block text-sm opacity-80">{formatDate(day, { weekday: "short" })}</span>
                               <span className="block text-lg font-light leading-tight">{formatDate(day, { day: "numeric" })}</span>
-                              <span className="block text-[10px] uppercase tracking-widest opacity-80">{formatDate(day, { month: "short" })}</span>
+                              <span className="block text-sm opacity-80">{formatDate(day, { month: "short" })}</span>
                             </button>
                           ))}
                         </div>
-                        <p className="text-xs text-cv-ink-muted mb-3">
+                        <p className="text-sm text-cv-ink-muted mb-3">
                           {activeDate && formatDate(activeDate, { weekday: "long", month: "long", day: "numeric" })}
                         </p>
                         {daySlots.length === 0 ? (
@@ -406,7 +405,7 @@ export default function AppointmentFlow() {
                                 key={slot.id}
                                 onClick={() => setSelections((s) => ({ ...s, slotId: slot.id }))}
                                 aria-pressed={selections.slotId === slot.id}
-                                className={`cursor-pointer font-mono text-xs h-11 border transition-colors ${
+                                className={`cursor-pointer text-sm h-11 border transition-colors ${
                                   selections.slotId === slot.id
                                     ? "bg-cv-teal text-white border-cv-teal"
                                     : "bg-cv-surface border-cv-border text-cv-ink hover:border-cv-teal hover:text-cv-teal"
@@ -427,7 +426,7 @@ export default function AppointmentFlow() {
                     <p className="text-sm text-cv-ink-muted mb-6">Last step: how can we reach you?</p>
                     <div className="space-y-6">
                       <div>
-                        <label htmlFor="patient-name" className="block text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
+                        <label htmlFor="patient-name" className="block text-sm text-cv-ink-muted mb-2">
                           Full name <span aria-hidden="true">*</span>
                         </label>
                         <input
@@ -442,11 +441,11 @@ export default function AppointmentFlow() {
                           className="w-full border border-cv-border bg-cv-surface px-3 h-12 text-base text-cv-ink focus:outline-none focus:border-cv-teal focus:ring-1 focus:ring-cv-teal"
                         />
                         {touched && !nameValid && (
-                          <p id="name-error" className="text-xs text-red-700 mt-1.5">Please enter your full name.</p>
+                          <p id="name-error" className="text-sm text-red-700 mt-1.5">Please enter your full name.</p>
                         )}
                       </div>
                       <div>
-                        <label htmlFor="patient-email" className="block text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
+                        <label htmlFor="patient-email" className="block text-sm text-cv-ink-muted mb-2">
                           Email <span aria-hidden="true">*</span>
                         </label>
                         <input
@@ -462,12 +461,12 @@ export default function AppointmentFlow() {
                           className="w-full border border-cv-border bg-cv-surface px-3 h-12 text-base text-cv-ink focus:outline-none focus:border-cv-teal focus:ring-1 focus:ring-cv-teal"
                         />
                         {touched && !emailValid && (
-                          <p id="email-error" className="text-xs text-red-700 mt-1.5">Please enter a valid email address.</p>
+                          <p id="email-error" className="text-sm text-red-700 mt-1.5">Please enter a valid email address.</p>
                         )}
                       </div>
                       <div>
-                        <label htmlFor="patient-phone" className="block text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
-                          Phone <span className="normal-case tracking-normal">(optional)</span>
+                        <label htmlFor="patient-phone" className="block text-sm text-cv-ink-muted mb-2">
+                          Phone <span className="">(optional)</span>
                         </label>
                         <input
                           id="patient-phone"
@@ -491,12 +490,12 @@ export default function AppointmentFlow() {
 
                       {selectedSlot && (
                         <div className="border border-cv-border bg-cv-surface p-4">
-                          <p className="text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">Your appointment</p>
+                          <p className="text-sm text-cv-ink-muted mb-2">Your appointment</p>
                           <p className="text-sm text-cv-ink">
-                            {formatDate(selectedSlot.date)} · {selectedSlot.time} ·{" "}
+                            {formatDate(selectedSlot.date)}, {selectedSlot.time},{" "}
                             {selections.doctor === "any" ? "First available" : getDoctor(selectedSlot.doctorId).name}
                           </p>
-                          <p className="text-xs text-cv-ink-muted mt-1">{reasonLabel}</p>
+                          <p className="text-sm text-cv-ink-muted mt-1">{reasonLabel}</p>
                         </div>
                       )}
                     </div>
@@ -508,9 +507,9 @@ export default function AppointmentFlow() {
                     <button
                       type="button"
                       onClick={() => goTo((step - 1) as Step)}
-                      className="cursor-pointer text-xs tracking-widest uppercase text-cv-ink-muted hover:text-cv-ink transition-colors min-h-11 px-1"
+                      className="cursor-pointer text-sm text-cv-ink-muted hover:text-cv-ink transition-colors min-h-11 px-1"
                     >
-                      ← Back
+                      Back
                     </button>
                   ) : (
                     <span />
@@ -518,9 +517,9 @@ export default function AppointmentFlow() {
                   <button
                     type="submit"
                     disabled={step < 4 && !canContinue()}
-                    className="btn-3d cursor-pointer text-xs font-semibold tracking-widest uppercase px-8 h-12 bg-cv-teal text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="btn-3d cursor-pointer text-sm font-semibold px-8 h-12 bg-cv-teal text-white disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <span>{step < 4 ? "Continue →" : "Request Appointment"}</span>
+                    <span>{step < 4 ? "Continue" : "Request appointment"}</span>
                   </button>
                 </div>
               </form>
@@ -535,9 +534,9 @@ export default function AppointmentFlow() {
                   />
                 ) : (
                   <div className="border border-cv-border bg-cv-surface p-5 text-sm text-cv-ink-muted leading-relaxed sticky top-24">
-                    <p className="text-[10px] tracking-[0.2em] uppercase text-cv-teal mb-3">Before you book</p>
+                    <p className="text-sm text-cv-teal mb-3">Before you book</p>
                     <ul className="space-y-2">
-                      <li>New patients usually get in within 1–2 weeks.</li>
+                      <li>New patients usually get in within 1 to 2 weeks.</li>
                       <li>Urgent problem? Call {clinic.phone} for a same-day visit.</li>
                       <li>We verify your insurance before every appointment.</li>
                     </ul>

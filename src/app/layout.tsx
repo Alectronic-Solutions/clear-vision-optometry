@@ -5,6 +5,8 @@ import { pageMetadata } from "@/lib/seo";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MobileActionBar from "@/components/MobileActionBar";
+import { DemoChat } from "@/components/DemoChat";
+import { BASE_PATH } from "@/lib/basePath";
 import DemoNotice from "./DemoNotice";
 import "./globals.css";
 
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Clear Vision Optometry | San Francisco Eye Care",
     description:
-      "Comprehensive eye exams, designer frames, and contact lens fittings in San Francisco. In-network with VSP, EyeMed, Davis Vision, and more. Book your exam today.",
+      "Comprehensive eye exams, designer frames, and contact lens fittings in San Francisco. Book your exam online.",
     path: "",
   }),
   title: {
@@ -70,6 +72,27 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Footer />
         <DemoNotice />
+        <DemoChat
+          site="clear-vision"
+          name="Clear Vision"
+          note="AI assistant for a fictional eye clinic. It can make mistakes, it can't give medical advice, and it can't book a visit."
+          greeting="Hi! I can help with exams, insurance, frames and hours. What do you need?"
+          starters={["What does my first exam include?", "When should my child's eyes be checked?", "I see new floaters. What now?"]}
+          base={BASE_PATH}
+          pages={{ "/#book": "the booking form", "/#insurance": "the insurance section", "/#frames": "the frames", "/#contact": "the address and hours" }}
+          theme={{
+            "--chat-main": "#0C6B8A",
+            "--chat-on-main": "#FFFFFF",
+            "--chat-paper": "#FFFFFF",
+            "--chat-card": "#E8F1F5",
+            "--chat-ink": "#0E1117",
+            "--chat-line": "rgb(14 17 23 / 0.22)",
+            "--chat-radius": "0px",
+            "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
+            "--chat-head-font": "var(--font-fraunces), Georgia, serif",
+            "--chat-lift": "3.7rem",
+          }}
+        />
         <MobileActionBar />
       </body>
     </html>

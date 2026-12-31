@@ -9,13 +9,12 @@ export default function DoctorsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-10 lg:mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] tracking-[0.3em] uppercase text-cv-teal mb-2">Our Optometrists</p>
             <h2 id="doctors-heading" className="font-display text-3xl lg:text-4xl font-light text-cv-ink">
-              Meet the team
+              Your two doctors
             </h2>
           </div>
           <p className="text-sm text-cv-ink-muted max-w-sm">
-            Two doctors, one practice. You&apos;ll see the same optometrist year after year.
+            You&apos;ll see the same optometrist year after year.
           </p>
         </div>
 
@@ -23,7 +22,7 @@ export default function DoctorsSection() {
           {doctors.map((doc) => {
             const specialties = services.filter((s) => s.doctor === doc.id);
             return (
-              <article key={doc.npi} className="border border-cv-border bg-cv-bg flex flex-col sm:flex-row">
+              <article key={doc.id} className="border border-cv-border bg-cv-bg flex flex-col sm:flex-row">
                 <div className="sm:w-48 lg:w-56 shrink-0 aspect-4/5 sm:aspect-auto overflow-hidden bg-cv-border">
                   <Photo
                     src={doc.photo}
@@ -38,17 +37,11 @@ export default function DoctorsSection() {
                 <div className="flex flex-col gap-4 p-5 sm:p-6 flex-1">
                   <div>
                     <h3 className="font-display text-2xl font-light text-cv-ink leading-tight">{doc.name}</h3>
-                    <p className="text-[11px] tracking-[0.1em] uppercase text-cv-teal-dark mt-1">{doc.credentials}</p>
                   </div>
 
-                  <div className="border-l-2 border-cv-amber pl-4">
-                    <p className="text-[10px] tracking-[0.18em] uppercase text-cv-ink-muted mb-1">Specialty</p>
-                    <p className="text-sm text-cv-ink font-medium">{doc.focus}</p>
-                  </div>
+                  <p className="text-base text-cv-ink font-medium">{doc.focus}</p>
 
-                  <p className="text-sm text-cv-ink-muted leading-relaxed">{doc.bio}</p>
-
-                  <p className="font-display text-sm italic text-cv-ink-muted leading-snug">&ldquo;{doc.quote}&rdquo;</p>
+                  <p className="text-base text-cv-ink-muted leading-relaxed">{doc.bio}</p>
 
                   {specialties.length > 0 && (
                     <ul className="flex flex-wrap gap-2">
@@ -56,7 +49,7 @@ export default function DoctorsSection() {
                         <li key={s.slug}>
                           <Link
                             href={`/services/${s.slug}`}
-                            className="inline-block text-[11px] px-2.5 py-1 border border-cv-border text-cv-ink hover:border-cv-teal hover:text-cv-teal transition-colors"
+                            className="inline-flex min-h-9 items-center text-sm px-3 border border-cv-border-strong text-cv-ink hover:border-cv-teal hover:text-cv-teal"
                           >
                             {s.label}
                           </Link>
@@ -64,8 +57,6 @@ export default function DoctorsSection() {
                       ))}
                     </ul>
                   )}
-
-                  <p className="font-mono text-xs text-cv-ink-muted tracking-wide mt-auto pt-2">NPI {doc.npi}</p>
                 </div>
               </article>
             );

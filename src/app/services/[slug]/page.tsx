@@ -5,6 +5,7 @@ import { services, getService } from "@/data/services";
 import { doctors } from "@/data/doctors";
 import { SITE_URL, clinic } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import EyeLayers from "@/components/scenes/EyeLayers";
 import Photo from "@/components/Photo";
 import { PhoneIcon } from "@/components/icons";
 
@@ -67,7 +68,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="bg-cv-surface border-b border-cv-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 lg:pt-10 lg:pb-16">
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-cv-ink-muted">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-cv-ink-muted">
               <li>
                 <Link href="/" className="hover:text-cv-teal transition-colors">Home</Link>
               </li>
@@ -82,8 +83,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-cv-teal mb-3">
-                {service.cpt ? `CPT ${service.cpt} · ` : ""}
+              <p className="text-sm text-cv-teal mb-3">
+                
                 {service.duration}
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-light text-cv-ink leading-[1.05] tracking-tight mb-5">
@@ -93,13 +94,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <div className="flex flex-col min-[420px]:flex-row gap-3">
                 <Link
                   href="/#book"
-                  className="inline-flex items-center justify-center min-h-12 px-7 bg-cv-teal hover:bg-cv-teal-dark text-white text-xs font-semibold tracking-[0.15em] uppercase transition-colors"
+                  className="inline-flex items-center justify-center min-h-12 px-7 bg-cv-teal hover:bg-cv-teal-dark text-white text-sm font-semibold transition-colors"
                 >
-                  Book an Appointment
+                  Book a visit
                 </Link>
                 <a
                   href={clinic.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-7 border border-cv-teal text-cv-teal hover:bg-cv-teal hover:text-white text-xs font-semibold tracking-[0.15em] uppercase transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-7 border border-cv-teal text-cv-teal hover:bg-cv-teal hover:text-white text-sm font-semibold transition-colors"
                 >
                   <PhoneIcon /> {clinic.phone}
                 </a>
@@ -120,11 +121,17 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
+      <section className="bg-cv-surface border-b border-cv-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+          <EyeLayers focus={service.eye} title={service.slug === "lenses-coatings" ? "What your glasses work with" : "Where we look"} />
+        </div>
+      </section>
+
       {/* Body */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-12 lg:gap-16">
         <div className="min-w-0">
           {service.intro.slice(1).map((p) => (
-            <p key={p.slice(0, 24)} className="text-[15px] sm:text-base text-cv-ink leading-relaxed mb-10 max-w-2xl">
+            <p key={p.slice(0, 24)} className="text-base sm:text-base text-cv-ink leading-relaxed mb-10 max-w-2xl">
               {p}
             </p>
           ))}
@@ -134,10 +141,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             {service.steps.map((step, i) => (
               <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 py-5 border-b border-cv-border">
                 <span className="font-display text-2xl font-light text-cv-teal leading-none pt-0.5" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
+                  {i + 1}
                 </span>
                 <div>
-                  <h3 className="text-[15px] font-semibold text-cv-ink mb-1">{step.title}</h3>
+                  <h3 className="text-base font-semibold text-cv-ink mb-1">{step.title}</h3>
                   <p className="text-sm text-cv-ink-muted leading-relaxed">{step.body}</p>
                 </div>
               </li>
@@ -159,15 +166,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         <aside className="space-y-6 lg:sticky lg:top-24 self-start">
           <div className="border border-cv-green-border bg-cv-green-light p-5">
-            <p className="text-[10px] tracking-[0.2em] uppercase text-cv-teal-dark mb-2 font-semibold">Insurance & cost</p>
+            <p className="text-sm text-cv-teal-dark mb-2 font-semibold">Insurance and cost</p>
             <p className="text-sm text-cv-ink leading-relaxed">{service.coverage}</p>
-            <Link href="/#insurance" className="inline-block mt-3 text-xs text-cv-teal-dark underline underline-offset-2 hover:text-cv-ink">
+            <Link href="/#insurance" className="inline-block mt-3 text-sm text-cv-teal-dark underline underline-offset-2 hover:text-cv-ink">
               Check your plan&apos;s benefits
             </Link>
           </div>
 
           <div className="border border-cv-border bg-cv-surface">
-            <p className="text-[10px] tracking-[0.2em] uppercase text-cv-ink-muted px-5 pt-5 font-semibold">
+            <p className="text-sm text-cv-ink-muted px-5 pt-5 font-semibold">
               {team.length > 1 ? "Your doctors" : "Your doctor"}
             </p>
             <ul>
@@ -184,8 +191,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                     />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-cv-ink">{d.name}, OD</p>
-                    <p className="text-xs text-cv-ink-muted">{d.focus}</p>
+                    <p className="text-sm font-medium text-cv-ink">{d.name}</p>
+                    <p className="text-sm text-cv-ink-muted">{d.focus}</p>
                   </div>
                 </li>
               ))}
@@ -197,9 +204,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="text-sm text-white/75 mb-4">Pick a time online in about a minute, or call and we&apos;ll find a slot for you.</p>
             <Link
               href="/#book"
-              className="flex items-center justify-center min-h-11 bg-cv-teal hover:bg-cv-teal-dark text-white text-[11px] font-semibold tracking-[0.15em] uppercase transition-colors"
+              className="flex items-center justify-center min-h-11 bg-cv-teal hover:bg-cv-teal-dark text-white text-sm font-semibold transition-colors"
             >
-              Book Online
+              Book online
             </Link>
           </div>
         </aside>

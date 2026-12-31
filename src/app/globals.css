@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cv-bg: #F9F7F4;
+  --color-cv-bg: #FAFAFA;
   --color-cv-surface: #ffffff;
   --color-cv-ink: #0E1117;
-  --color-cv-ink-muted: #5B6472;
+  --color-cv-ink-muted: #4B5563;
   --color-cv-teal: #0C6B8A;
   --color-cv-teal-dark: #095473;
-  --color-cv-amber: #B07D3A;
   --color-cv-amber-light: #FDF6E6;
-  --color-cv-gold: #0EA5E9;
   --color-cv-border: #E5E7EB;
   --color-cv-border-strong: #D1D5DB;
   --color-cv-green-light: #EFF6FF;
@@ -21,9 +19,10 @@
   --font-display: var(--font-fraunces);
 }
 
+html,
 body {
   overflow-x: clip;
-  background-color: #F9F7F4;
+  background-color: #FAFAFA;
   color: #0E1117;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -36,110 +35,26 @@ body {
 /* Anchor targets land below the sticky 4rem header. */
 html {
   scroll-padding-top: 5rem;
-  scrollbar-width: thin;
-  scrollbar-color: #0C6B8A #F9F7F4;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+/* The one button style, solid or outlined. */
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  background: #0C6B8A;
+  border: 1px solid #0C6B8A;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.0625rem;
 }
+.cv-btn:hover { background: #095473; border-color: #095473; }
+.cv-btn-line { background: transparent; color: #095473; }
+.cv-btn-line:hover { color: #fff; }
 
-::-webkit-scrollbar-track {
-  background: #F9F7F4;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #0C6B8A;
-  border-radius: 999px;
-  border: 2px solid #F9F7F4;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #095473;
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Iris-slide fill — teal slides in from left on hover */
-.btn-3d {
-  position: relative;
-  overflow: hidden;
-  transition: color 0.22s ease, transform 0.1s ease;
-}
-.btn-3d::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #095473;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-.btn-3d:hover::before {
-  transform: scaleX(1);
-}
-.btn-3d:active {
-  transform: scale(0.98);
-}
-.btn-3d > * {
-  position: relative;
-}
-/* Ensure text content sits above ::before overlay */
-.btn-3d > span,
-.btn-3d > svg {
-  position: relative;
-  z-index: 1;
-}
-
-/* Outline variant — border fills on hover */
-.btn-3d-outline {
-  position: relative;
-  overflow: hidden;
-  transition: color 0.22s ease, border-color 0.22s ease, transform 0.1s ease;
-}
-.btn-3d-outline::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #0C6B8A;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-.btn-3d-outline:hover::before {
-  transform: scaleX(1);
-}
-.btn-3d-outline:hover {
-  color: white;
-  border-color: #0C6B8A;
-}
-.btn-3d-outline:active {
-  transform: scale(0.98);
-}
-.btn-3d-outline > * {
-  position: relative;
-}
-/* Ensure text content sits above ::before overlay */
-.btn-3d-outline > span,
-.btn-3d-outline > svg {
-  position: relative;
-  z-index: 1;
-}
-
-/* Shine-only variant */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  transition: opacity 0.15s ease;
-}
-.btn-shine:hover {
-  opacity: 0.85;
-}
+.btn-3d:hover { background-color: #095473; }
 
 @media (prefers-reduced-motion: no-preference) {
   html {

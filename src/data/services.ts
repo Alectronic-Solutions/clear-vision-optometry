@@ -1,11 +1,14 @@
+import type { EyePart } from "@/components/scenes/EyeLayers";
+
 export interface Service {
   slug: string;
+  /** Parts of the eye this visit looks at, shown in the 3D drawing. */
+  eye: EyePart[];
   title: string;
   /** Short label for menus and cards. */
   label: string;
   /** One-line summary for nav dropdowns and cards. */
   summary: string;
-  cpt?: string;
   duration: string;
   image: string;
   imageAlt: string;
@@ -21,11 +24,11 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "comprehensive-eye-exams",
+    eye: ["cornea", "lens", "retina", "nerve"],
     title: "Comprehensive Eye Exams",
     label: "Eye Exams",
     summary: "Refraction, eye pressure, and a full retinal health check.",
-    cpt: "92004",
-    duration: "45–60 min",
+    duration: "60 min",
     image: "/images/services/comprehensive-eye-exams",
     imageAlt: "Patient looking through a phoropter during a vision test",
     intro: [
@@ -44,17 +47,17 @@ export const services: Service[] = [
       { title: "Eye health evaluation", body: "Slit-lamp microscopy, retinal photos, and OCT give a detailed look at the front and back of the eye." },
       { title: "Results & plan", body: "We walk through the images with you, answer questions, and send your prescription straight to our optical team if you need new glasses." },
     ],
-    coverage: "Covered once per benefit period by most vision plans, including VSP, EyeMed, Davis Vision, and Spectra.",
+    coverage: "Covered once per benefit period by most vision plans.",
     doctor: "both",
     featured: true,
   },
   {
     slug: "contact-lens-fittings",
+    eye: ["tears", "cornea"],
     title: "Contact Lens Fittings",
     label: "Contact Lenses",
     summary: "Soft, toric, multifocal, and specialty scleral lenses.",
-    cpt: "92310",
-    duration: "30–45 min",
+    duration: "30 to 45 min",
     image: "/images/services/contact-lens-fittings",
     imageAlt: "Colorful contact lens cases on a pink surface",
     intro: [
@@ -79,11 +82,11 @@ export const services: Service[] = [
   },
   {
     slug: "pediatric-eye-care",
+    eye: ["lens", "retina"],
     title: "Pediatric Eye Care",
     label: "Kids' Eye Exams",
     summary: "Exams for children from 6 months through high school.",
-    cpt: "92012",
-    duration: "30–40 min",
+    duration: "30 to 40 min",
     image: "/images/services/pediatric-eye-care",
     imageAlt: "Smiling young girl wearing pink eyeglasses",
     intro: [
@@ -108,6 +111,7 @@ export const services: Service[] = [
   },
   {
     slug: "myopia-management",
+    eye: ["cornea", "retina"],
     title: "Myopia Management",
     label: "Myopia Control",
     summary: "Slow the progression of nearsightedness in children.",
@@ -134,11 +138,11 @@ export const services: Service[] = [
   },
   {
     slug: "glaucoma-eye-disease",
+    eye: ["retina", "nerve"],
     title: "Glaucoma & Eye Disease",
     label: "Glaucoma & Eye Disease",
     summary: "Detection and management of glaucoma and retinal disease.",
-    cpt: "92083",
-    duration: "20–40 min",
+    duration: "20 to 40 min",
     image: "/images/services/glaucoma-eye-disease",
     imageAlt: "Optometrist examining a patient at a slit lamp",
     intro: [
@@ -157,12 +161,13 @@ export const services: Service[] = [
       { title: "OCT imaging", body: "A non-contact scan measures the optic nerve and retinal layers to the micron." },
       { title: "Ongoing monitoring", body: "We compare results over time and adjust treatment to keep your vision stable." },
     ],
-    coverage: "Medical eye care is billed to your medical insurance, including Medicare and most PPO plans.",
+    coverage: "Medical eye care is billed to your medical insurance.",
     doctor: "dr-webb",
     featured: true,
   },
   {
     slug: "dry-eye-treatment",
+    eye: ["tears", "cornea"],
     title: "Dry Eye Treatment",
     label: "Dry Eye",
     summary: "Relief for burning, gritty, or watery eyes.",
@@ -190,6 +195,7 @@ export const services: Service[] = [
   },
   {
     slug: "urgent-eye-care",
+    eye: ["tears", "cornea", "iris", "retina"],
     title: "Urgent Eye Care",
     label: "Urgent Eye Care",
     summary: "Same-day visits for red eyes, injuries, and sudden changes.",
@@ -217,6 +223,7 @@ export const services: Service[] = [
   },
   {
     slug: "lenses-coatings",
+    eye: ["cornea", "lens"],
     title: "Lenses & Coatings",
     label: "Lenses & Coatings",
     summary: "Progressives, blue-light filters, and anti-glare coatings.",
@@ -225,7 +232,7 @@ export const services: Service[] = [
     imageAlt: "Man holding up a pair of black rectangular eyeglasses",
     intro: [
       "The frame is what people see; the lenses are what you see through. Our opticians take precise fitting measurements for every pair, including pupil distance, segment height, and frame wrap.",
-      "We work with Essilor, Zeiss, and Hoya labs and carry single vision, progressive, computer, and sport lenses, plus photochromic and polarized options.",
+      "We carry single vision, progressive, computer, and sport lenses, plus photochromic and polarized options.",
     ],
     whoFor: [
       "First-time progressive lens wearers",

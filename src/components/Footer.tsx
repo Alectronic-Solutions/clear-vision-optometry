@@ -3,15 +3,14 @@ import { services } from "@/data/services";
 import { clinic, hoursSummary } from "@/lib/site";
 import Logo from "@/components/Logo";
 
-const linkClass = "text-[13px] text-cv-ink-muted hover:text-cv-teal transition-colors";
-const headingClass = "text-[10px] tracking-[0.2em] uppercase text-cv-ink mb-4 font-semibold";
+const linkClass = "text-sm text-cv-ink-muted hover:text-cv-teal transition-colors";
+const headingClass = "text-sm text-cv-ink mb-4 font-semibold";
 
 const patientLinks = [
   { href: "/#book", label: "Book an Exam" },
   { href: "/#insurance", label: "Insurance & Benefits" },
   { href: "/#frames", label: "Shop Frames" },
   { href: "/#doctors", label: "Our Doctors" },
-  { href: "/#reviews", label: "Patient Reviews" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#contact", label: "Contact & Hours" },
 ];
@@ -34,10 +33,10 @@ export default function Footer() {
               <Logo className="h-5 w-5" />
               <span className="font-display text-lg font-light text-cv-ink">{clinic.name}</span>
             </Link>
-            <p className="text-[13px] text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
+            <p className="text-sm text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
               Independent optometry in San Francisco. Eye exams, medical eye care, and designer eyewear.
             </p>
-            <address className="not-italic font-mono text-xs text-cv-ink-muted space-y-1.5">
+            <address className="not-italic text-sm text-cv-ink-muted space-y-1.5">
               <p>{clinic.street}</p>
               <p>
                 {clinic.city}, {clinic.region} {clinic.postalCode}
@@ -53,7 +52,7 @@ export default function Footer() {
                 </a>
               </p>
             </address>
-            <dl className="mt-5 text-xs text-cv-ink-muted space-y-1">
+            <dl className="mt-5 text-sm text-cv-ink-muted space-y-1">
               {hoursSummary.map((h) => (
                 <div key={h.days} className="flex gap-3">
                   <dt className="w-28 shrink-0">{h.days}</dt>
@@ -103,8 +102,8 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px] text-cv-ink-muted">
-          <p>&copy; 2026 {clinic.name}. Licensed optometry practice, California.</p>
+        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-cv-ink-muted">
+          <p>{clinic.name}, {clinic.city}</p>
           <p>
             Designed by{" "}
             <a

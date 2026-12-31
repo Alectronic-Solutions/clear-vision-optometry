@@ -4,9 +4,9 @@ export const SITE_URL = "https://alectronic-solutions.github.io" + BASE_PATH;
 
 export const clinic = {
   name: "Clear Vision Optometry",
-  phone: "+1 (415) 555-2020",
-  phoneHref: "tel:+14155552020",
-  email: "hello@clearvisionoptometry.com",
+  phone: "(415) 555-0120",
+  phoneHref: "tel:+14155550120",
+  email: "hello@clearvision.example",
   street: "123 Vision Blvd",
   city: "San Francisco",
   region: "CA",
@@ -27,8 +27,8 @@ export const weeklyHours: ({ open: number; close: number } | null)[] = [
 ];
 
 export const hoursSummary = [
-  { days: "Monday – Friday", time: "9:00 am – 6:00 pm" },
-  { days: "Saturday", time: "9:00 am – 2:00 pm" },
+  { days: "Monday to Friday", time: "9 am to 6 pm" },
+  { days: "Saturday", time: "9 am to 2 pm" },
   { days: "Sunday", time: "Closed" },
 ];
 

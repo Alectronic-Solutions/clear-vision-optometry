@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "Do you accept my insurance?",
-    a: "Clear Vision Optometry is in-network with VSP, EyeMed, Davis Vision, and Spectra. For other major vision plans, we submit out-of-network claims on your behalf. Use the Insurance Lookup on our website to check your benefits before your visit.",
+    a: "Clear Vision Optometry takes six vision plans in-network. For other vision plans, we submit out-of-network claims on your behalf. Pick your plan in the insurance section to see your benefits before your visit.",
   },
   {
     q: "What's included in a comprehensive eye exam?",
@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: "At what age should my child have their first eye exam?",
-    a: "The American Optometric Association recommends a first exam at 6 months, again at age 3, and once more before starting school. Annual exams through adolescence after that. Many vision problems that affect learning go undetected because children assume everyone sees the same way.",
+    a: "Plan on a first exam at 6 months, again at age 3, and once more before starting school. Annual exams through adolescence after that. Many vision problems that affect learning go undetected because children assume everyone sees the same way.",
   },
   {
     q: "How do I know if I have glaucoma?",
@@ -25,6 +25,6 @@ export const faqs = [
   },
   {
     q: "How far in advance do I need to book an appointment?",
-    a: "New patients typically get in within one to two weeks. Existing patients usually within a few days. Book through the appointment form on our website. For urgent issues (sudden vision change, eye pain, or flashes), call Clear Vision Optometry at +1 (415) 555-2020 and we will fit you in the same day.",
+    a: "New patients typically get in within one to two weeks. Existing patients usually within a few days. Book through the appointment form on our website. For urgent issues (sudden vision change, eye pain, or flashes), call Clear Vision Optometry at (415) 555-0120 and we will fit you in the same day.",
   },
 ];
