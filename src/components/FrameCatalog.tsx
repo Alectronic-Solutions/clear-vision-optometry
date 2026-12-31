@@ -225,7 +225,7 @@ function FrameCard({ frame, onTryOn }: { frame: Frame; onTryOn: () => void }) {
             <a
               href={`mailto:hello@clearvision.example?subject=${encodeURIComponent(`Restock: ${frame.brand} ${frame.name} (${frame.color})`)}`}
               className="flex items-center justify-center w-full min-h-11 text-sm text-cv-ink-muted border border-cv-border hover:border-cv-ink hover:text-cv-ink transition-colors"
-              aria-label={`Email us when ${frame.brand} ${frame.name} is back in stock`}
+              aria-label={`Email me when it's back: ${frame.brand} ${frame.name}`}
             >
               Email me when it&apos;s back
             </a>
