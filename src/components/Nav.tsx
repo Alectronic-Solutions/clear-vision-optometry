@@ -52,7 +52,7 @@ const menus: MenuGroup[] = [
       { href: "/#insurance", label: "Insurance & Benefits", description: "Check your vision plan coverage" },
       { href: "/#book", label: "Book an Appointment", description: "Pick a doctor and time online" },
       { href: "/#faq", label: "Patient FAQ", description: "Exams, insurance, and scheduling" },
-      { href: "/#reviews", label: "Patient Reviews", description: "4.9 stars from 312 reviews" },
+      { href: "/#reviews", label: "Patient Reviews", description: "Sample quotes for this demo" },
       { href: "/hipaa", label: "HIPAA & Privacy", description: "How we protect your records" },
     ],
   },

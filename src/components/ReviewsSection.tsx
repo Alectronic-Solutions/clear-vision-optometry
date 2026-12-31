@@ -5,56 +5,27 @@ import { useState, useCallback } from "react";
 const reviews = [
   {
     name: "Priya M.",
-    rating: 5,
-    date: "March 2026",
     quote:
       "Dr. Chen caught an early sign of macular stress that my previous doctor had missed for two years. The exam was thorough, unhurried, and she explained everything clearly. I won't go anywhere else.",
   },
   {
     name: "James T.",
-    rating: 5,
-    date: "February 2026",
     quote:
       "Switched to Clear Vision after my old practice kept rushing me through. Night and day difference. Dr. Webb spent forty minutes on my glaucoma follow-up and answered every question I had.",
   },
   {
     name: "Sofia R.",
-    rating: 5,
-    date: "January 2026",
     quote:
       "My daughter has been seeing Dr. Chen since she was six. She's patient, great with kids, and her myopia management plan has genuinely slowed the progression. We drive 45 minutes for these appointments.",
   },
   {
     name: "Derek L.",
-    rating: 5,
-    date: "December 2025",
     quote:
       "The frame selection is excellent and the staff helped me find a pair I actually like wearing. Insurance checkout was smooth. They handled the VSP paperwork in-office with no hassle.",
   },
 ];
 
 const FADE_MS = 400;
-
-function Stars({ count }: { count: number }) {
-  return (
-    <div className="flex gap-1" aria-label={`${count} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg
-          key={i}
-          width="15"
-          height="15"
-          viewBox="0 0 14 14"
-          fill={i < count ? "#F59E0B" : "none"}
-          stroke={i < count ? "#F59E0B" : "#D1D5DB"}
-          strokeWidth="1.2"
-          aria-hidden="true"
-        >
-          <path d="M7 1l1.55 3.14L12 4.74l-2.5 2.43.59 3.43L7 9l-3.09 1.6.59-3.43L2 4.74l3.45-.6z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
 
 export default function ReviewsSection() {
   const [current, setCurrent] = useState(0);
@@ -88,10 +59,8 @@ export default function ReviewsSection() {
           What patients say
         </h2>
 
-        {/* Aggregate */}
         <div className="flex items-center justify-center gap-2 mb-10 sm:mb-14">
-          <Stars count={5} />
-          <span className="font-mono text-xs text-cv-ink-muted">4.9 · 312 reviews</span>
+          <p className="text-sm text-cv-ink-muted">Sample quotes written for this demo. These are not real patients.</p>
         </div>
 
         {/* All quotes share one grid cell, so the area is as tall as the longest one and never overlaps the controls. */}
@@ -112,7 +81,7 @@ export default function ReviewsSection() {
               </p>
               <footer className="mt-8 flex flex-col items-center gap-1.5">
                 <cite className="not-italic text-[11px] font-medium tracking-[0.12em] uppercase text-cv-ink">{r.name}</cite>
-                <span className="font-mono text-[11px] text-cv-ink-muted">{r.date}</span>
+                <span className="font-mono text-[11px] text-cv-ink-muted">Sample quote</span>
               </footer>
             </blockquote>
           ))}

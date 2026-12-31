@@ -4,7 +4,7 @@ import { frameBrands, frames } from "@/data/optometry";
 
 const stats = [
   { value: "2015", label: "Serving San Francisco since" },
-  { value: "4.9", label: "Average rating, 312 reviews" },
+  { value: "60 min", label: "Set aside for every full exam" },
   { value: `${frames.length}+`, label: `Frame styles from ${frameBrands.length} brands` },
   { value: "Same day", label: "Urgent eye care visits" },
 ];
