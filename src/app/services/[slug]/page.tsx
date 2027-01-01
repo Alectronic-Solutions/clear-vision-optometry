@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const service = getService(slug);
   if (!service) return {};
   return pageMetadata({
-    title: `${service.title} in San Francisco`,
+    title: `${service.title} in Harlan Bay`,
     description: `${service.summary} ${service.intro[0].split(". ")[0]}.`,
     path: `services/${service.slug}`,
     image: `${service.image.slice(1)}-1280.webp`,

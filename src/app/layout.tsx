@@ -10,6 +10,7 @@ import { BASE_PATH } from "@/lib/basePath";
 import DemoNotice from "./DemoNotice";
 import "./globals.css";
 import "./reveal.css";
+import "./lines.css";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 const geistSans = Geist({
@@ -39,13 +40,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),
   ...pageMetadata({
-    title: "Clear Vision Optometry | San Francisco Eye Care",
+    title: "Clear Vision Optometry | Harlan Bay Eye Care",
     description:
-      "Comprehensive eye exams, designer frames, and contact lens fittings in San Francisco. Book your exam online.",
+      "Comprehensive eye exams, designer frames, and contact lens fittings in Harlan Bay. Book your exam online.",
     path: "",
   }),
   title: {
-    default: "Clear Vision Optometry | San Francisco Eye Care",
+    default: "Clear Vision Optometry | Harlan Bay Eye Care",
     template: "%s | Clear Vision Optometry",
   },
   // Fictional business: keep it out of search (see DemoNotice).

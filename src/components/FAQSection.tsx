@@ -55,7 +55,7 @@ export default function FAQSection() {
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <div className="overflow-hidden">
+                  <div className="min-h-0 overflow-hidden">
                     <div className="pb-6 sm:pb-7 pr-2 sm:pr-8">
                       <div className="max-w-prose">
                         <p className="text-base text-cv-ink-muted leading-7">{item.a}</p>

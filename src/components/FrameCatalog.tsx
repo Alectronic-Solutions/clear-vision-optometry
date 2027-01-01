@@ -63,7 +63,7 @@ const sortOptions = {
 type SortKey = keyof typeof sortOptions;
 
 const EMPTY_FILTERS: Filters = { type: "all", shape: "all", material: "all", bridge: "all", faceFit: "all" };
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 /** Compares a frame with the three numbers printed inside the visitor's own glasses. */
 function compare(frame: Frame, own: { eye: string; bridge: string }) {

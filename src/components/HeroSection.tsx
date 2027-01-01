@@ -10,7 +10,7 @@ export default function HeroSection() {
             We take a full hour to get it sharp.
           </h1>
           <p className="mt-6 text-lg text-cv-ink-muted leading-relaxed max-w-md">
-            Eye exams, contact lenses and glasses from two doctors in San Francisco. Same doctor every year.
+            Eye exams, contact lenses and glasses from two doctors in Harlan Bay. Same doctor every year.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/#book" className="cv-btn">Book an exam</Link>

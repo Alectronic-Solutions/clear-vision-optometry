@@ -45,7 +45,7 @@ export default function AccessibilityPage() {
             If you hit a barrier on this site, contact us and we will get you the information or service through another channel.{" "}
             <a href="mailto:hello@clearvision.example" className="text-cv-teal underline">hello@clearvision.example</a>
             {" "}or{" "}
-            <a href="tel:+14155550120" className="text-cv-teal underline">(415) 555-0120</a>.
+            <a href="tel:+12095550120" className="text-cv-teal underline">(209) 555-0120</a>.
           </p>
         </section>
       </div>

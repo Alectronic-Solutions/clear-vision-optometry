@@ -50,12 +50,12 @@ export default function HipaaPage() {
         <section>
           <h2 className="font-display text-xl text-cv-ink md:row-span-6">Privacy Officer</h2>
           <p>
-            Clear Vision Optometry, 123 Vision Blvd, San Francisco, CA 94102
+            Clear Vision Optometry, 123 Vision Blvd, Harlan Bay, CA
           </p>
           <p className="mt-1">
             <a href="mailto:hello@clearvision.example" className="text-cv-teal underline">hello@clearvision.example</a>
             {" or "}
-            <a href="tel:+14155550120" className="text-cv-teal underline">(415) 555-0120</a>
+            <a href="tel:+12095550120" className="text-cv-teal underline">(209) 555-0120</a>
           </p>
         </section>
       </div>

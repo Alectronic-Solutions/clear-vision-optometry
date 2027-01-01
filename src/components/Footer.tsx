@@ -34,12 +34,12 @@ export default function Footer() {
               <span className="font-display text-lg font-normal text-cv-ink">{clinic.name}</span>
             </Link>
             <p className="text-sm text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
-              Independent optometry in San Francisco. Eye exams, medical eye care, and designer eyewear.
+              Independent optometry in Harlan Bay. Eye exams, medical eye care, and designer eyewear.
             </p>
             <address className="not-italic text-sm text-cv-ink-muted space-y-1.5">
               <p>{clinic.street}</p>
               <p>
-                {clinic.city}, {clinic.region} {clinic.postalCode}
+                {clinic.city}, {clinic.region}
               </p>
               <p className="pt-2">
                 <a href={clinic.phoneHref} className="text-cv-ink hover:text-cv-teal transition-colors">
@@ -102,7 +102,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-cv-ink-muted">
+        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-sm text-cv-ink-muted">
           <p>{clinic.name}, {clinic.city}</p>
           <p>
             Photos:{" "}

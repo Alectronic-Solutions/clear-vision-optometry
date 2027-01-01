@@ -21,10 +21,10 @@ export const faqs = [
   },
   {
     q: "How do I know if I have glaucoma?",
-    a: "Early glaucoma has no symptoms. The only way to catch it is through a dilated eye exam and intraocular pressure measurement. Dr. Marcus Webb, an optometrist at Clear Vision Optometry in San Francisco, performs full glaucoma evaluations with visual field testing and OCT nerve fiber layer analysis.",
+    a: "Early glaucoma has no symptoms. The only way to catch it is through a dilated eye exam and intraocular pressure measurement. Dr. Marcus Webb, an optometrist at Clear Vision Optometry in Harlan Bay, performs full glaucoma evaluations with visual field testing and OCT nerve fiber layer analysis.",
   },
   {
     q: "How far in advance do I need to book an appointment?",
-    a: "New patients typically get in within one to two weeks. Existing patients usually within a few days. Book through the appointment form on our website. For urgent issues (sudden vision change, eye pain, or flashes), call Clear Vision Optometry at (415) 555-0120 and we will fit you in the same day.",
+    a: "New patients typically get in within one to two weeks. Existing patients usually within a few days. Book through the appointment form on our website. For urgent issues (sudden vision change, eye pain, or flashes), call Clear Vision Optometry at (209) 555-0120 and we will fit you in the same day.",
   },
 ];

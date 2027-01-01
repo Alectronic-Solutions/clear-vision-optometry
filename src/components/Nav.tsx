@@ -339,7 +339,7 @@ export default function Nav() {
           </div>
           <div className="px-4 sm:px-6 pb-10 text-sm text-cv-ink-muted space-y-1">
             {status && <p className={status.open ? "text-emerald-700" : ""}>{status.label}</p>}
-            <p>{clinic.street}, {clinic.city}, {clinic.region} {clinic.postalCode}</p>
+            <p>{clinic.street}, {clinic.city}, {clinic.region}</p>
           </div>
         </div>
       </div>

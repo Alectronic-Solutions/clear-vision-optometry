@@ -4,13 +4,12 @@ export const SITE_URL = "https://alectronic-solutions.github.io" + BASE_PATH;
 
 export const clinic = {
   name: "Clear Vision Optometry",
-  phone: "(415) 555-0120",
-  phoneHref: "tel:+14155550120",
+  phone: "(209) 555-0120",
+  phoneHref: "tel:+12095550120",
   email: "hello@clearvision.example",
   street: "123 Vision Blvd",
-  city: "San Francisco",
+  city: "Harlan Bay",
   region: "CA",
-  postalCode: "94102",
   timeZone: "America/Los_Angeles",
 } as const;
 
