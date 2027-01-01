@@ -1,0 +1,16 @@
+/* A millimetre rule, like the one that measures your eyes, with a lens sliding along it.
+   Made by demo-site-tools/scroll.py: edit that and rerun. The bar is the browser's own, so dragging and keys still work. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 15px; height: 15px; }
+  :is(html, body)::-webkit-scrollbar-track { background: repeating-linear-gradient(#7fa0ac 0 1px, #0000 1px 50px) 100% 0 / 9px 100% no-repeat, repeating-linear-gradient(#b3c9d2 0 1px, #0000 1px 10px) 100% 0 / 5px 100% no-repeat, #f4f8f9; }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 72px; border: 3px solid #0000; border-radius: 99px; background: #0c6a8a; background-clip: padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; background: #094f67; background-clip: padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0000; }
+  ::-webkit-scrollbar-thumb { border: 3px solid #0000; border-radius: 99px; background: #7d96a0 padding-box; }
+  /* Firefox has its own two settings. In Chrome they would win over the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #0c6a8a #f4f8f9; }
+    body * { scrollbar-color: #7d96a0 #0000; scrollbar-width: thin; }
+  }
+}

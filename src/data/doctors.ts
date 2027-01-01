@@ -17,7 +17,7 @@ export const doctors: Doctor[] = [
     name: "Dr. Sarah Chen",
     credentials: "Optometrist",
     focus: "Children's vision and myopia",
-    bio: "Dr. Chen trained in pediatric eye care and has been with Clear Vision since 2015. She brings a meticulous, evidence-based approach to every exam, from first prescriptions to complex contact lens fittings.",
+    bio: "Dr. Chen trained in pediatric eye care and has been with Clear Vision since 2015. She sees most of our kids, and the adults with hard-to-fit contact lenses.",
     quote: "A first prescription shapes a child's relationship with the world.",
     photo: "/images/doctors/dr-chen",
   },

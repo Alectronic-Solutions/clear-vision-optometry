@@ -148,3 +148,9 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
 /* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
 .photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
 .photo-scene canvas[data-on] { opacity: 1; }
+
+/* Even lines in headings, and no single words left on the last line of a paragraph. */
+@layer base {
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+}
