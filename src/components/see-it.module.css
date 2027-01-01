@@ -1,0 +1,14 @@
+/* The same photo twice. The top copy carries the change, driven by --v (0 to 1). */
+.view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0e1117; }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 64rem) { .view { aspect-ratio: auto; min-height: 36rem; } }
+.fx { scale: 1.06; }
+.view[data-fx="blur"] .fx { filter: blur(calc(var(--v) * 14px)); opacity: min(1, calc(var(--v) * 12)); }
+.view[data-fx="blink"] .fx { filter: blur(calc(max(0, var(--v) - 0.25) * 12px)) brightness(calc(1 + var(--v) * 0.15)); opacity: min(1, calc(max(0, var(--v) - 0.25) * 6)); }
+.view[data-fx="glare"] .fx { filter: blur(calc(6px + var(--v) * 16px)) brightness(calc(1 + var(--v) * 1.5)); mix-blend-mode: screen; opacity: var(--v); }
+.view[data-fx="edge"] .fx { filter: blur(20px) saturate(0.35) brightness(0.8); opacity: min(1, calc(var(--v) * 5)); mask-image: radial-gradient(ellipse at 50% 55%, transparent calc(62% - var(--v) * 48%), #000 calc(90% - var(--v) * 52%)); }
+.view[data-fx="lens"] .fx { filter: blur(9px); scale: 1.03; mask-image: radial-gradient(ellipse 40% 36% at 50% 54%, transparent calc(82% + var(--v) * 160%), #000 calc(85% + var(--v) * 165%)); }
+.view[data-fx="curtain"] .fx { filter: brightness(0.07) blur(8px); mask-image: linear-gradient(100deg, #000 calc((var(--v) - 0.2) * 75%), transparent calc((var(--v) - 0.2) * 75% + 16%)); }
+.floaters { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(14 17 23 / 0.62); fill: currentColor; filter: blur(0.6px); }
+.range { width: 100%; height: 2.75rem; margin-top: 0.25rem; accent-color: #7cc7e0; cursor: pointer; }
+.range:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

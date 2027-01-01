@@ -7,6 +7,7 @@ import { SITE_URL, clinic } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import EyeLayers from "@/components/scenes/EyeLayers";
 import Photo from "@/components/Photo";
+import SeeIt from "@/components/SeeIt";
 import { PhoneIcon } from "@/components/icons";
 
 export const dynamicParams = false;
@@ -125,6 +126,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <EyeLayers focus={service.eye} title={service.slug === "lenses-coatings" ? "What your glasses work with" : "Where we look"} />
         </div>
       </section>
+
+      <SeeIt slug={service.slug} />
 
       {/* Body */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-12 lg:gap-16">

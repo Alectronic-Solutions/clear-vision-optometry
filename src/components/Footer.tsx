@@ -106,7 +106,9 @@ export default function Footer() {
           <p>{clinic.name}, {clinic.city}</p>
           <p>
             Photos:{" "}
-            <a href="https://www.pexels.com/@ksenia-chernaya/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ksenia Chernaya, Pexels</a>
+            <a href="https://www.pexels.com/@ksenia-chernaya/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ksenia Chernaya</a>,{" "}
+            <a href="https://www.pexels.com/photo/illuminated-san-francisco-street-at-night-13741339/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Vision plug</a> and{" "}
+            <a href="https://www.pexels.com/photo/busy-street-scene-in-san-francisco-at-dusk-37501919/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ayman Bardi</a>, Pexels
           </p>
           <p>
             Designed by{" "}
