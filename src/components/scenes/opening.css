@@ -18,7 +18,7 @@
   .opening-pause { top: auto; right: 1.5rem; bottom: 5.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .opening-film picture, .opening-film video { animation: focus 1.8s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .opening-film :is(img, video) { animation: focus 1.8s cubic-bezier(0.3, 0, 0.2, 1) both; }
 }
 @keyframes focus { from { filter: blur(14px); } 55% { filter: blur(3px); } to { filter: none; } }
 /* The scroll scene under the film arrives as it enters the screen. Firefox and reduced motion get it finished. */
@@ -30,7 +30,7 @@
     .opening-film { animation: film-out linear both; animation-timeline: --opening; animation-range: exit 0% exit 100%; }
   }
 }
-@keyframes follow-in { from { opacity: 0; filter: blur(10px); } }
+@keyframes follow-in { from { filter: blur(14px); } }
 @keyframes film-out { to { filter: blur(12px); } }
 /* Short laptop screens. */
 @media (min-width: 1024px) and (max-height: 760px) {
