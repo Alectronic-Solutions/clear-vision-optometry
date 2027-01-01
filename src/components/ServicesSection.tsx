@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { services } from "@/data/services";
+import css from "./alive.module.css";
+
+/** The longest a visit runs, in minutes. Visits with no set length draw no line. */
+const minutes = (duration: string) => Math.max(0, ...(duration.match(/\d+/g) ?? []).map(Number));
 
 export default function ServicesSection() {
   return (
@@ -24,6 +28,9 @@ export default function ServicesSection() {
                 <span className="text-sm text-cv-ink sm:pt-2 row-start-3 sm:row-start-auto">{s.duration}</span>
                 <p className="text-base text-cv-ink-muted">{s.summary}</p>
               </Link>
+              {minutes(s.duration) > 0 && (
+                <span aria-hidden className={css.time} style={{ "--min": minutes(s.duration) } as React.CSSProperties} />
+              )}
             </li>
           ))}
         </ul>

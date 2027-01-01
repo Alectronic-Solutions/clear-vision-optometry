@@ -1,10 +1,23 @@
 import Link from "next/link";
 import Photo from "@/components/Photo";
+import css from "./alive.module.css";
 
 export default function PracticeIntro() {
   return (
     <section className="bg-cv-ink text-white" aria-labelledby="practice-heading">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-stretch">
+        <div className={css.focus}>
+          <div aria-hidden className={css.soft}>
+        <Photo
+          src="/images/services/optical-boutique"
+          widths={[640, 1280]}
+          aspect={[3, 2]}
+          alt=""
+          sizes="320px"
+          className="w-full h-full object-cover"
+        />
+          </div>
+          <div className={`${css.sharp} h-full`}>
         <Photo
           src="/images/services/optical-boutique"
           widths={[640, 1280]}
@@ -13,6 +26,9 @@ export default function PracticeIntro() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="w-full h-full object-cover"
         />
+          </div>
+          <span aria-hidden className={css.rim} />
+        </div>
         <div className="px-4 sm:px-6 lg:px-14 py-14 lg:py-24">
           <h2 id="practice-heading" className="font-display text-4xl font-normal leading-tight mb-5">
             The exam and the glasses, under one roof
