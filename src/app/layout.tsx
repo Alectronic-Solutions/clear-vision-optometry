@@ -9,6 +9,7 @@ import { DemoChat } from "@/components/DemoChat";
 import { BASE_PATH } from "@/lib/basePath";
 import DemoNotice from "./DemoNotice";
 import "./globals.css";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -59,8 +60,10 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} antialiased`}
-    >
+      className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body className="min-h-dvh flex flex-col bg-cv-bg text-cv-ink pb-14 sm:pb-0">
         <a
           href="#main-content"
@@ -68,6 +71,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SampleBar />
         <Nav />
         <div className="flex-1">{children}</div>
         <Footer />

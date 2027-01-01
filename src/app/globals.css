@@ -75,3 +75,76 @@ html {
 .scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
 .scene-frames canvas { position: absolute; inset: 0; }
 .scene-frames:has(canvas[data-on]) img { visibility: hidden; }
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #0c6b8a;
+  --sb-text: #ffffff;
+  --sb-link: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }

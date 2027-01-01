@@ -105,6 +105,10 @@ export default function Footer() {
         <div className="mt-12 pt-6 border-t border-cv-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-cv-ink-muted">
           <p>{clinic.name}, {clinic.city}</p>
           <p>
+            Photos:{" "}
+            <a href="https://www.pexels.com/@ksenia-chernaya/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ksenia Chernaya, Pexels</a>
+          </p>
+          <p>
             Designed by{" "}
             <a
               href="https://alectronicsolutions.com"
