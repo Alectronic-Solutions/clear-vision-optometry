@@ -42,7 +42,7 @@ export default function Refraction() {
     <div ref={track} className={css.track}>
       <div ref={scene} className={css.scene} data-stage={stage}>
         <div className={css.view} aria-hidden="true">
-          <PhotoScene handle={photos} dir="exam" count={4} width={1300} height={1200} path={camera} phone="(max-width: 767px)" className={css.photo} />
+          <PhotoScene lazy handle={photos} dir="exam" count={4} width={1300} height={1200} path={camera} phone="(max-width: 767px)" className={css.photo} />
           <div className={css.chart}>
             {[0, 1, 2, 3].map((n) => (
               <div key={n} className={css.sight}>

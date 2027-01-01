@@ -22,3 +22,7 @@
 ## 3. TECHNICAL & LOCAL SEO DOMINANCE
 - **Structured Data:** Inject complete `MedicalBusiness` and `Optician` JSON-LD schema into the root layout, explicitly defining clinic hours, geo-coordinates, optometrist NPI numbers, and accepted insurance networks.
 - **Accessibility:** Strict WCAG 2.1 AA compliance. High contrast ratios are mandatory for visually impaired visitors seeking eye care.
+
+## The opening video
+
+`src/components/scenes/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.
