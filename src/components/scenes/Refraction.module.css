@@ -1,0 +1,39 @@
+.track { height: 230svh; }
+.scene { --p: 0; position: sticky; top: 4rem; height: calc(100svh - 8rem); display: flex; flex-direction: column; }
+.view { position: relative; flex: 1; min-height: 0; }
+.view .photo { position: absolute; inset: 0; }
+
+/* What you would see through the lens: four copies of the chart, each sharper than the last. */
+.chart { position: absolute; right: 1rem; bottom: 1rem; width: clamp(9rem, 40%, 15rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fdfdfb; border: 0.6rem solid #17191c; outline: 1px solid #b9bcc0; container-type: inline-size; }
+.sight { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 2cqw; font: 700 10cqw/1 Arial, Helvetica, sans-serif; color: #0e1117; opacity: 0; transition: opacity 0.5s; }
+.sight span:nth-child(1) { font-size: 25cqw; }
+.sight span:nth-child(2) { font-size: 16cqw; }
+.sight span:nth-child(3) { font-size: 11cqw; }
+.sight span:nth-child(4) { font-size: 7.5cqw; }
+.sight span:nth-child(5) { font-size: 5.5cqw; }
+.sight:nth-child(1) { filter: blur(4.5cqw); }
+.sight:nth-child(2) { filter: blur(2cqw); }
+/* Astigmatism: doubled sideways, sharp up and down. */
+.sight:nth-child(3) { color: #0e111799; text-shadow: 1.4cqw 0 #0e111766, -1.4cqw 0 #0e111766; }
+.scene[data-stage="0"] .sight:nth-child(1), .scene[data-stage="1"] .sight:nth-child(2), .scene[data-stage="2"] .sight:nth-child(3), .scene[data-stage="3"] .sight:nth-child(4) { opacity: 1; }
+
+.steps { position: relative; z-index: 1; display: grid; padding: 0.9rem 5rem 0.75rem 0; max-width: 32rem; }
+.steps li { grid-area: 1 / 1; visibility: hidden; font-size: 1rem; line-height: 1.5; color: #4b5563; }
+.steps strong { display: block; color: #0e1117; font-size: 1.125rem; }
+.scene[data-stage="0"] li:nth-child(1), .scene[data-stage="1"] li:nth-child(2), .scene[data-stage="2"] li:nth-child(3), .scene[data-stage="3"] li:nth-child(4) { visibility: visible; }
+
+@media (min-width: 1024px) {
+  .track { height: 300svh; }
+  .scene { height: calc(100svh - 4rem); }
+  .view { margin-right: calc(-1 * max(1.5rem, (100vw - 80rem) / 2 + 1.5rem)); }
+  .steps { padding: 1.25rem 6rem 1.75rem 0; }
+}
+
+/* Finished state, nothing moves, every step readable. */
+@media (prefers-reduced-motion: reduce) {
+  .track { height: auto; }
+  .scene { --p: 1; position: static; height: auto; }
+  .view { height: 34rem; flex: none; }
+  .steps { gap: 0.75rem; }
+  .steps li, .scene[data-stage] li:nth-child(n) { grid-area: auto; visibility: visible; text-align: left; }
+}

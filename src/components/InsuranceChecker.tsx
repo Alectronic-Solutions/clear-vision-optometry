@@ -19,14 +19,11 @@ export default function InsuranceChecker() {
 
         {/* Header */}
         <div className="mb-8 pb-4 border-b border-cv-border">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-cv-ink-muted mb-1">
-            Benefits
-          </p>
-          <h2 className="font-display text-3xl font-light tracking-tight text-cv-ink">
-            Insurance Coverage
+          <h2 className="font-display text-3xl font-normal tracking-tight text-cv-ink">
+            Check your plan
           </h2>
           <p className="text-base text-cv-ink-muted mt-2">
-            Select your plan to see your in-office benefits at a glance.
+            Pick your plan to see what it pays for here. These are sample plans made up for the demo.
           </p>
         </div>
 
@@ -62,45 +59,45 @@ export default function InsuranceChecker() {
             {selected.inNetwork ? (
               <>
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="bg-cv-teal text-white px-3 py-1 text-[10px] tracking-widest uppercase font-semibold">
-                    ✓ In Network
+                  <span className="bg-cv-teal text-white px-3 py-1 text-sm font-semibold">
+                    In network
                   </span>
                   <span className="text-sm font-semibold text-cv-ink">{selected.name}</span>
                 </div>
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className="bg-white border border-cv-border shadow-sm p-4">
-                    <dt className="text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
-                      Exam Copay
+                    <dt className="text-sm text-cv-ink-muted mb-2">
+                      Exam copay
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       {selected.examCopay === 0 ? "Free" : `$${selected.examCopay}`}
                     </dd>
                   </div>
                   <div className="bg-white border border-cv-border shadow-sm p-4">
-                    <dt className="text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
+                    <dt className="text-sm text-cv-ink-muted mb-2">
                       Frames
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       ${selected.frameAllowance}
                     </dd>
                   </div>
                   <div className="bg-white border border-cv-border shadow-sm p-4">
-                    <dt className="text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
+                    <dt className="text-sm text-cv-ink-muted mb-2">
                       Contacts
                     </dt>
-                    <dd className="font-display text-3xl font-light text-cv-teal">
+                    <dd className="font-display text-3xl font-normal text-cv-teal">
                       ${selected.contactAllowance}
                     </dd>
                   </div>
                   <div className="bg-white border border-cv-border shadow-sm p-4">
-                    <dt className="text-[10px] tracking-widest uppercase text-cv-ink-muted mb-2">
+                    <dt className="text-sm text-cv-ink-muted mb-2">
                       Frequency
                     </dt>
                     <dd className="text-sm text-cv-ink leading-snug pt-1">{selected.examFrequency}</dd>
                   </div>
                 </dl>
                 {selected.notes && (
-                  <p className="mt-4 text-xs text-cv-ink-muted border-t border-cv-green-border pt-4">
+                  <p className="mt-4 text-sm text-cv-ink-muted border-t border-cv-green-border pt-4">
                     {selected.notes}
                   </p>
                 )}
@@ -108,17 +105,17 @@ export default function InsuranceChecker() {
             ) : (
               <>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-[10px] tracking-widest uppercase font-semibold text-amber-800 border border-amber-500 px-3 py-1">
-                    Out of Network
+                  <span className="text-sm font-semibold text-amber-800 border border-amber-500 px-3 py-1">
+                    Out of network
                   </span>
                   <span className="text-sm font-semibold text-cv-ink">{selected.name}</span>
                 </div>
                 <p className="text-sm text-cv-ink-muted">{selected.notes}</p>
                 <a
                   href={clinic.phoneHref}
-                  className="btn-3d cursor-pointer inline-block mt-4 text-xs font-semibold tracking-widest uppercase px-5 py-3 bg-cv-teal text-white hover:bg-cv-teal-dark"
+                  className="btn-3d cursor-pointer inline-block mt-4 text-sm font-semibold px-5 py-3 bg-cv-teal text-white hover:bg-cv-teal-dark"
                 >
-                  <span>Call to Verify Benefits</span>
+                  <span>Call us to check</span>
                 </a>
               </>
             )}
@@ -143,7 +140,7 @@ export default function InsuranceChecker() {
             <table className="w-full min-w-[560px] text-sm">
               <caption className="sr-only">In-network vision plan benefits at Clear Vision Optometry</caption>
               <thead>
-                <tr className="text-left text-[10px] tracking-widest uppercase text-cv-ink-muted bg-cv-bg">
+                <tr className="text-left text-sm text-cv-ink-muted bg-cv-bg">
                   <th scope="col" className="px-5 py-3 font-medium">Plan</th>
                   <th scope="col" className="px-5 py-3 font-medium">Exam copay</th>
                   <th scope="col" className="px-5 py-3 font-medium">Frames</th>
@@ -157,16 +154,16 @@ export default function InsuranceChecker() {
                   .map((p) => (
                     <tr key={p.id} className="border-t border-cv-border">
                       <th scope="row" className="px-5 py-3 text-left font-medium text-cv-ink">{p.name}</th>
-                      <td className="px-5 py-3 font-mono text-cv-ink">{p.examCopay === 0 ? "$0" : `$${p.examCopay}`}</td>
-                      <td className="px-5 py-3 font-mono text-cv-ink">${p.frameAllowance}</td>
-                      <td className="px-5 py-3 font-mono text-cv-ink">${p.contactAllowance}</td>
+                      <td className="px-5 py-3 text-cv-ink">{p.examCopay === 0 ? "$0" : `$${p.examCopay}`}</td>
+                      <td className="px-5 py-3 text-cv-ink">${p.frameAllowance}</td>
+                      <td className="px-5 py-3 text-cv-ink">${p.contactAllowance}</td>
                       <td className="px-5 py-3 text-cv-ink-muted">{p.examFrequency}</td>
                     </tr>
                   ))}
               </tbody>
             </table>
           </div>
-          <p className="px-5 py-4 text-xs text-cv-ink-muted border-t border-cv-border">
+          <p className="px-5 py-4 text-sm text-cv-ink-muted border-t border-cv-border">
             Typical benefits shown. Your plan may differ; we verify coverage before every visit.
           </p>
         </details>

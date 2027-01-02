@@ -8,6 +8,7 @@ import { clinic } from "@/lib/site";
 import { useClinicStatus } from "@/lib/hooks";
 import Logo from "@/components/Logo";
 import { PhoneIcon } from "@/components/icons";
+import { useInertBehind } from "@/components/useInertBehind";
 
 interface MenuLink {
   href: string;
@@ -19,7 +20,7 @@ interface MenuGroup {
   id: string;
   label: string;
   links: MenuLink[];
-  feature?: { eyebrow: string; title: string; body: string; href: string; cta: string };
+  feature?: { title: string; body: string; href: string; cta: string };
 }
 
 const menus: MenuGroup[] = [
@@ -28,7 +29,6 @@ const menus: MenuGroup[] = [
     label: "Services",
     links: services.map((s) => ({ href: `/services/${s.slug}`, label: s.title, description: s.summary })),
     feature: {
-      eyebrow: "Not sure where to start?",
       title: "Book a comprehensive exam",
       body: "Most visits begin here. Your doctor will recommend anything else you need.",
       href: "/#book",
@@ -40,7 +40,7 @@ const menus: MenuGroup[] = [
     label: "Eyewear",
     links: [
       { href: "/#frames", label: "Shop Frames", description: "Browse optical frames and sunglasses" },
-      { href: "/#brands", label: "Designer Brands", description: "Lindberg, Oliver Peoples, Persol, and more" },
+      { href: "/#brands", label: "Designer Brands", description: "Nordvik, Hollis Grey, Corvara, and more" },
       { href: "/services/lenses-coatings", label: "Lenses & Coatings", description: "Progressives, blue light, anti-glare" },
       { href: "/services/contact-lens-fittings", label: "Contact Lenses", description: "Fittings for every prescription" },
     ],
@@ -52,7 +52,6 @@ const menus: MenuGroup[] = [
       { href: "/#insurance", label: "Insurance & Benefits", description: "Check your vision plan coverage" },
       { href: "/#book", label: "Book an Appointment", description: "Pick a doctor and time online" },
       { href: "/#faq", label: "Patient FAQ", description: "Exams, insurance, and scheduling" },
-      { href: "/#reviews", label: "Patient Reviews", description: "4.9 stars from 312 reviews" },
       { href: "/hipaa", label: "HIPAA & Privacy", description: "How we protect your records" },
     ],
   },
@@ -62,7 +61,7 @@ const menus: MenuGroup[] = [
     links: [
       { href: "/#doctors", label: "Our Doctors", description: "Meet Dr. Chen and Dr. Webb" },
       { href: "/#contact", label: "Contact & Hours", description: "Directions, phone, and hours" },
-      { href: "/accessibility", label: "Accessibility", description: "Our WCAG 2.1 AA commitment" },
+      { href: "/accessibility", label: "Accessibility", description: "Our WCAG 2.2 AA commitment" },
     ],
   },
 ];
@@ -125,6 +124,8 @@ export default function Nav() {
     };
   }, [openMenu, drawerOpen]);
 
+  useInertBehind(drawerOpen, () => [navRef.current?.closest("header")]);
+
   // Lock page scroll behind the mobile drawer.
   useEffect(() => {
     if (!drawerOpen) return;
@@ -162,7 +163,7 @@ export default function Nav() {
     <header className="sticky top-0 md:-top-9 z-50">
       {/* Utility bar */}
       <div className="hidden md:block bg-cv-ink text-white/80">
-        <div className="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between text-[11px] tracking-wide">
+        <div className="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between text-sm">
           <p className="flex items-center gap-2 min-w-0" aria-live="polite">
             {status ? (
               <>
@@ -173,27 +174,21 @@ export default function Nav() {
                 <span>{status.label}</span>
               </>
             ) : (
-              <span>Mon–Fri 9–6 · Sat 9–2</span>
+              <span>Monday to Friday 9 to 6, Saturday 9 to 2</span>
             )}
           </p>
           <div className="flex items-center gap-6">
-            <a href={clinic.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-              {clinic.street}, {clinic.city}
-              <span className="sr-only"> (opens Google Maps in a new tab)</span>
-            </a>
-            <a href={clinic.phoneHref} className="font-mono hover:text-white transition-colors">
-              {clinic.phone}
-            </a>
+            <span>{clinic.street}, {clinic.city}</span>
           </div>
         </div>
       </div>
 
-      {/* Main bar — sticky */}
+      {/* Main bar */}
       <div className="bg-cv-surface/95 backdrop-blur-sm border-b border-cv-border" ref={navRef}>
         <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0" onClick={closeAll}>
             <Logo className="h-6 w-6" />
-            <span className="font-display text-[15px] sm:text-base font-light tracking-[0.06em] text-cv-ink">
+            <span className="font-display text-base sm:text-base font-normal text-cv-ink">
               Clear Vision <span className="hidden min-[380px]:inline">Optometry</span>
             </span>
           </Link>
@@ -211,7 +206,7 @@ export default function Nav() {
                     aria-expanded={isOpen}
                     aria-controls={`nav-panel-${menu.id}`}
                     onClick={() => toggleMenu(menu.id)}
-                    className={`cursor-pointer flex items-center gap-1.5 px-3.5 h-16 text-[12px] tracking-[0.1em] uppercase transition-colors ${
+                    className={`cursor-pointer flex items-center gap-1.5 px-3.5 h-16 text-sm transition-colors ${
                       isOpen ? "text-cv-teal" : "text-cv-ink hover:text-cv-teal"
                     }`}
                   >
@@ -234,7 +229,7 @@ export default function Nav() {
                             >
                               <span className="block text-sm text-cv-ink group-hover:text-cv-teal transition-colors">{link.label}</span>
                               {link.description && (
-                                <span className="block text-xs text-cv-ink-muted mt-0.5 leading-snug">{link.description}</span>
+                                <span className="block text-sm text-cv-ink-muted mt-0.5 leading-snug">{link.description}</span>
                               )}
                             </Link>
                           </li>
@@ -242,13 +237,12 @@ export default function Nav() {
                       </ul>
                       {menu.feature && (
                         <div className="bg-cv-bg border-l border-cv-border p-5 flex flex-col">
-                          <p className="text-[10px] tracking-[0.2em] uppercase text-cv-teal mb-2">{menu.feature.eyebrow}</p>
-                          <p className="font-display text-lg font-light text-cv-ink leading-snug mb-2">{menu.feature.title}</p>
-                          <p className="text-xs text-cv-ink-muted leading-relaxed flex-1">{menu.feature.body}</p>
+                          <p className="font-display text-lg font-normal text-cv-ink leading-snug mb-2">{menu.feature.title}</p>
+                          <p className="text-sm text-cv-ink-muted leading-relaxed flex-1">{menu.feature.body}</p>
                           <Link
                             href={menu.feature.href}
                             onClick={closeAll}
-                            className="mt-4 inline-flex justify-center bg-cv-teal hover:bg-cv-teal-dark text-white text-[11px] tracking-[0.15em] uppercase px-4 py-2.5 transition-colors"
+                            className="mt-4 inline-flex justify-center bg-cv-teal hover:bg-cv-teal-dark text-white text-sm px-4 py-2.5 transition-colors"
                           >
                             {menu.feature.cta}
                           </Link>
@@ -264,7 +258,7 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <a
               href={clinic.phoneHref}
-              className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-2 px-3 h-10 text-[12px] font-mono text-cv-ink hover:text-cv-teal transition-colors"
+              className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-2 px-3 h-10 text-sm text-cv-ink hover:text-cv-teal transition-colors"
             >
               <PhoneIcon />
               <span className="hidden xl:inline">{clinic.phone}</span>
@@ -273,9 +267,9 @@ export default function Nav() {
             <Link
               href="/#book"
               onClick={closeAll}
-              className="hidden sm:inline-flex items-center h-10 px-5 bg-cv-teal hover:bg-cv-teal-dark text-white text-[11px] font-semibold tracking-[0.15em] uppercase transition-colors"
+              className="hidden sm:inline-flex items-center h-10 px-5 bg-cv-teal hover:bg-cv-teal-dark text-white text-sm font-semibold transition-colors"
             >
-              Book Exam
+              Book exam
             </Link>
             <button
               id="nav-drawer-toggle"
@@ -309,7 +303,7 @@ export default function Nav() {
                     aria-expanded={isOpen}
                     aria-controls={`drawer-${menu.id}`}
                     onClick={() => setDrawerSection(isOpen ? null : menu.id)}
-                    className="cursor-pointer w-full flex items-center justify-between py-4 text-sm tracking-[0.08em] uppercase text-cv-ink"
+                    className="cursor-pointer w-full flex items-center justify-between py-4 text-sm text-cv-ink"
                   >
                     {menu.label}
                     <Chevron open={isOpen} />
@@ -320,7 +314,7 @@ export default function Nav() {
                         <Link
                           href={link.href}
                           onClick={closeAll}
-                          className="block py-2.5 pl-3 border-l border-cv-border text-[15px] text-cv-ink-muted hover:text-cv-teal hover:border-cv-teal transition-colors"
+                          className="block py-2.5 pl-3 border-l border-cv-border text-base text-cv-ink-muted hover:text-cv-teal hover:border-cv-teal transition-colors"
                         >
                           {link.label}
                         </Link>
@@ -334,21 +328,21 @@ export default function Nav() {
           <div className="px-4 sm:px-6 py-6 grid grid-cols-2 gap-3">
             <a
               href={clinic.phoneHref}
-              className="flex items-center justify-center gap-2 h-12 border border-cv-teal text-cv-teal text-xs font-semibold tracking-[0.12em] uppercase"
+              className="flex items-center justify-center gap-2 h-12 border border-cv-teal text-cv-teal text-sm font-semibold "
             >
               <PhoneIcon /> Call
             </a>
             <Link
               href="/#book"
               onClick={closeAll}
-              className="flex items-center justify-center h-12 bg-cv-teal text-white text-xs font-semibold tracking-[0.12em] uppercase"
+              className="flex items-center justify-center h-12 bg-cv-teal text-white text-sm font-semibold "
             >
-              Book Exam
+              Book exam
             </Link>
           </div>
-          <div className="px-4 sm:px-6 pb-10 text-xs text-cv-ink-muted space-y-1">
+          <div className="px-4 sm:px-6 pb-10 text-sm text-cv-ink-muted space-y-1">
             {status && <p className={status.open ? "text-emerald-700" : ""}>{status.label}</p>}
-            <p>{clinic.street}, {clinic.city}, {clinic.region} {clinic.postalCode}</p>
+            <p>{clinic.street}, {clinic.city}, {clinic.region}</p>
           </div>
         </div>
       </div>

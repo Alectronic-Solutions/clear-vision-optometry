@@ -10,8 +10,7 @@ export default function FAQSection() {
     <section id="faq" className="py-16 lg:py-28 bg-cv-surface" aria-labelledby="faq-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-10 lg:mb-16">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-cv-teal mb-4">FAQ</p>
-          <h2 id="faq-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-cv-ink">
+          <h2 id="faq-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-cv-ink">
             Common questions
           </h2>
         </div>
@@ -28,15 +27,7 @@ export default function FAQSection() {
                   onClick={() => setOpenIdx(isOpen ? null : i)}
                   aria-expanded={isOpen}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`font-display font-light text-xl sm:text-2xl leading-none pt-0.5 shrink-0 w-8 sm:w-10 transition-colors duration-200 ${
-                      isOpen ? "text-cv-teal" : "text-cv-border-strong group-hover:text-cv-teal"
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={`flex-1 text-base font-medium transition-colors duration-200 ${isOpen ? "text-cv-teal" : "text-cv-ink group-hover:text-cv-teal"}`}>
+                  <span className={`flex-1 text-lg transition-colors duration-200 ${isOpen ? "text-cv-teal" : "text-cv-ink group-hover:text-cv-teal"}`}>
                     {item.q}
                   </span>
                   <svg
@@ -64,10 +55,10 @@ export default function FAQSection() {
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
-                  <div className="overflow-hidden">
-                    <div className="ml-12 sm:ml-16 pb-6 sm:pb-7 pr-2 sm:pr-8">
-                      <div className="border-l-2 border-cv-teal pl-4 sm:pl-5">
-                        <p className="text-sm text-cv-ink-muted leading-7">{item.a}</p>
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="pb-6 sm:pb-7 pr-2 sm:pr-8">
+                      <div className="max-w-prose">
+                        <p className="text-base text-cv-ink-muted leading-7">{item.a}</p>
                       </div>
                     </div>
                   </div>

@@ -5,25 +5,25 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/fix-export-segments.mjs",
+    "postbuild": "node scripts/fix-export-segments.mjs && node scripts/secure.mjs",
     "start": "next start",
     "lint": "eslint",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
-    "next": "16.2.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.2.10",
-    "@tailwindcss/postcss": "^4",
+    "@next/bundle-analyzer": "^16.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.9",
-    "tailwindcss": "^4",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }

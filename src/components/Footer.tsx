@@ -3,15 +3,14 @@ import { services } from "@/data/services";
 import { clinic, hoursSummary } from "@/lib/site";
 import Logo from "@/components/Logo";
 
-const linkClass = "text-[13px] text-cv-ink-muted hover:text-cv-teal transition-colors";
-const headingClass = "text-[10px] tracking-[0.2em] uppercase text-cv-ink mb-4 font-semibold";
+const linkClass = "text-sm text-cv-ink-muted hover:text-cv-teal transition-colors";
+const headingClass = "text-sm text-cv-ink mb-4 font-semibold";
 
 const patientLinks = [
   { href: "/#book", label: "Book an Exam" },
   { href: "/#insurance", label: "Insurance & Benefits" },
   { href: "/#frames", label: "Shop Frames" },
   { href: "/#doctors", label: "Our Doctors" },
-  { href: "/#reviews", label: "Patient Reviews" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#contact", label: "Contact & Hours" },
 ];
@@ -32,15 +31,15 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2 mb-3">
               <Logo className="h-5 w-5" />
-              <span className="font-display text-lg font-light text-cv-ink">{clinic.name}</span>
+              <span className="font-display text-lg font-normal text-cv-ink">{clinic.name}</span>
             </Link>
-            <p className="text-[13px] text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
-              Independent optometry in San Francisco. Eye exams, medical eye care, and designer eyewear.
+            <p className="text-sm text-cv-ink-muted leading-relaxed mb-5 max-w-xs">
+              Independent optometry in Harlan Bay. Eye exams, medical eye care, and designer eyewear.
             </p>
-            <address className="not-italic font-mono text-xs text-cv-ink-muted space-y-1.5">
+            <address className="not-italic text-sm text-cv-ink-muted space-y-1.5">
               <p>{clinic.street}</p>
               <p>
-                {clinic.city}, {clinic.region} {clinic.postalCode}
+                {clinic.city}, {clinic.region}
               </p>
               <p className="pt-2">
                 <a href={clinic.phoneHref} className="text-cv-ink hover:text-cv-teal transition-colors">
@@ -53,7 +52,7 @@ export default function Footer() {
                 </a>
               </p>
             </address>
-            <dl className="mt-5 text-xs text-cv-ink-muted space-y-1">
+            <dl className="mt-5 text-sm text-cv-ink-muted space-y-1">
               {hoursSummary.map((h) => (
                 <div key={h.days} className="flex gap-3">
                   <dt className="w-28 shrink-0">{h.days}</dt>
@@ -99,12 +98,23 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button type="button" data-ask className={linkClass}>
+                  Ask a question
+                </button>
+              </li>
             </ul>
           </nav>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px] text-cv-ink-muted">
-          <p>&copy; 2026 {clinic.name}. Licensed optometry practice, California.</p>
+        <div className="mt-12 pt-6 border-t border-cv-border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-sm text-cv-ink-muted">
+          <p>{clinic.name}, {clinic.city}</p>
+          <p>
+            Photos:{" "}
+            <a href="https://www.pexels.com/@ksenia-chernaya/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ksenia Chernaya</a>,{" "}
+            <a href="https://www.pexels.com/photo/illuminated-san-francisco-street-at-night-13741339/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Vision plug</a> and{" "}
+            <a href="https://www.pexels.com/photo/busy-street-scene-in-san-francisco-at-dusk-37501919/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ayman Bardi</a>, Pexels
+          </p>
           <p>
             Designed by{" "}
             <a

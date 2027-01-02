@@ -51,9 +51,9 @@ function computeStatus(now: Date): string {
     const d = (day + i) % 7;
     const hours = weeklyHours[d];
     if (!hours) continue;
-    if (i === 0 && time < hours.open) return `closed|Closed · Opens today at ${formatHour(hours.open)}`;
-    if (i === 1) return `closed|Closed · Opens tomorrow at ${formatHour(hours.open)}`;
-    if (i > 1) return `closed|Closed · Opens ${DAY_NAMES[d]} at ${formatHour(hours.open)}`;
+    if (i === 0 && time < hours.open) return `closed|Closed, opens today at ${formatHour(hours.open)}`;
+    if (i === 1) return `closed|Closed, opens tomorrow at ${formatHour(hours.open)}`;
+    if (i > 1) return `closed|Closed, opens ${DAY_NAMES[d]} at ${formatHour(hours.open)}`;
   }
   return "closed|Closed";
 }

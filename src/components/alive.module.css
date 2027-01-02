@@ -1,0 +1,37 @@
+/* Movement below the opening. A lens slides over the shop photo and brings it into focus, and each visit draws how
+   long you will be in the chair. It follows the scroll. Without scroll timelines, or with reduced motion, the
+   photo is simply sharp and the lines are drawn. */
+.focus { position: relative; overflow: hidden; }
+.soft { position: absolute; inset: 0; opacity: 0; }
+.soft img { filter: blur(14px); scale: 1.08; }
+.rim { position: absolute; left: 50%; top: 50%; width: 20rem; aspect-ratio: 1; margin: -10rem 0 0 -10rem; border-radius: 50%; border: 5px solid #fff; opacity: 0; }
+.time { display: block; height: 3px; margin-bottom: -2px; width: calc(var(--min) / 60 * 100%); background: var(--color-cv-teal); transform-origin: left; }
+.portrait { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .focus { view-timeline: --focus; }
+    .soft { opacity: 1; }
+    .sharp { position: relative; animation: focus linear both; animation-timeline: --focus; animation-range: entry 45% cover 58%; }
+    .rim { opacity: 1; animation: rim linear both; animation-timeline: --focus; animation-range: entry 45% cover 58%; }
+    .time { animation: chair linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .portrait img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  }
+}
+@media (max-width: 1023px) {
+  .sharp, .rim { animation-range: entry 90% cover 66%; }
+  .rim { width: 12rem; margin: -6rem 0 0 -6rem; }
+}
+@keyframes focus {
+  from { clip-path: circle(6rem at -10% 62%); }
+  55% { clip-path: circle(10rem at 50% 50%); }
+  to { clip-path: circle(80rem at 50% 50%); }
+}
+@keyframes rim {
+  from { transform: translate(-32rem, 5rem) scale(0.6); }
+  55% { transform: none; opacity: 1; }
+  75% { opacity: 0; }
+  to { transform: scale(8); opacity: 0; }
+}
+@keyframes chair { from { transform: scaleX(0); } }
+@keyframes settle { from { transform: scale(1.14); } }

@@ -1,0 +1,6 @@
+.view { --mm: 1.75px; perspective: 900px; height: 230px; display: grid; place-items: center; overflow: clip; background: #f1f5f8; }
+.world { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.layer { position: absolute; left: 0; top: 0; }
+.layer svg { display: block; max-width: none; overflow: visible; }
+.temple { position: absolute; left: 0; top: 0; max-width: none; overflow: visible; transform-origin: 0 50%; }
+@media (min-width: 640px) { .view { --mm: 2.3px; height: 300px; } }
