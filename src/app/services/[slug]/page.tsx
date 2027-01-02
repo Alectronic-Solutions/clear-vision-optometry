@@ -202,7 +202,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
 
           <div className="bg-cv-ink text-white p-5">
-            <p className="font-display text-xl font-normal mb-2">Ready to book?</p>
+            <h2 className="font-display text-xl font-normal mb-2">Ready to book?</h2>
             <p className="text-sm text-white/75 mb-4">Pick a time online in about a minute, or call and we&apos;ll find a slot for you.</p>
             <Link
               href="/#book"

@@ -7,7 +7,7 @@ export const clinic = {
   phone: "(209) 555-0120",
   phoneHref: "tel:+12095550120",
   email: "hello@clearvision.example",
-  street: "123 Vision Blvd",
+  street: "418 Harbor Street",
   city: "Harlan Bay",
   region: "CA",
   timeZone: "America/Los_Angeles",

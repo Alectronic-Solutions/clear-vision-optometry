@@ -13,6 +13,7 @@ import "./reveal.css";
 import "./lines.css";
 import "./scroll.css";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -79,6 +80,7 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Footer />
         <DemoNotice />
+        <ThankYou />
         <DemoChat
           site="clear-vision"
           name="Clear Vision"
@@ -97,7 +99,6 @@ export default function RootLayout({
             "--chat-radius": "0px",
             "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
             "--chat-head-font": "var(--font-jost), system-ui, sans-serif",
-            "--chat-lift": "3.7rem",
           }}
         />
         <MobileActionBar />

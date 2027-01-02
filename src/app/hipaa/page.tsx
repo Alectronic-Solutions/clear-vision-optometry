@@ -50,7 +50,7 @@ export default function HipaaPage() {
         <section>
           <h2 className="font-display text-xl text-cv-ink md:row-span-6">Privacy Officer</h2>
           <p>
-            Clear Vision Optometry, 123 Vision Blvd, Harlan Bay, CA
+            Clear Vision Optometry, 418 Harbor Street, Harlan Bay, CA
           </p>
           <p className="mt-1">
             <a href="mailto:hello@clearvision.example" className="text-cv-teal underline">hello@clearvision.example</a>

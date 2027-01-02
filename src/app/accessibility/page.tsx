@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Accessibility Statement",
-  description: "Clear Vision Optometry's commitment to WCAG 2.1 AA accessibility for visitors with low vision and other disabilities.",
+  description: "Clear Vision Optometry's commitment to WCAG 2.2 AA accessibility for visitors with low vision and other disabilities.",
   path: "accessibility",
 });
 
@@ -28,16 +28,16 @@ export default function AccessibilityPage() {
         Back to home
       </Link>
       <h1 className="font-display text-4xl sm:text-6xl font-normal text-cv-ink mt-8 mb-2">Accessibility Statement</h1>
-      <p className="text-sm text-cv-ink-muted mb-10">Last updated: June 2026</p>
+      <p className="text-sm text-cv-ink-muted mb-10">Last updated: January 2027</p>
 
       <div className="[&>section]:grid [&>section]:gap-x-10 [&>section]:gap-y-3 md:[&>section]:gap-y-0 [&>section]:border-t [&>section]:border-cv-ink/20 [&>section]:py-7 md:[&>section]:grid-cols-[1fr_2fr] [&>section>*:not(h2)]:md:col-start-2 text-base text-cv-ink-muted leading-relaxed">
         <section>
           <h2 className="font-display text-xl text-cv-ink md:row-span-6">Our Standard</h2>
-          <p>We are actively working toward WCAG 2.1 Level AA conformance across the site, including color contrast, keyboard navigability, screen reader compatibility, and text alternatives for non-text content. This is an ongoing process, not a certified guarantee.</p>
+          <p>We build this site to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. That covers color contrast, keyboard use, screen readers and words for every picture that carries information. We check it with automated tools, by keyboard alone and in high contrast mode. People who use a screen reader every day have not tested it yet.</p>
         </section>
         <section>
           <h2 className="font-display text-xl text-cv-ink md:row-span-6">Known Limitations</h2>
-          <p>Some third-party embedded content may not meet the same standard. We work with vendors to resolve gaps as they are identified.</p>
+          <p>The 3D frame view and the sight simulator are pictures you can turn or change. The sizes and facts they show are also written as text. The chat assistant writes its own answers and can get things wrong, and everything it knows is also on the pages.</p>
         </section>
         <section>
           <h2 className="font-display text-xl text-cv-ink md:row-span-6">Feedback</h2>

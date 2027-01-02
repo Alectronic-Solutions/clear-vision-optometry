@@ -98,6 +98,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button type="button" data-ask className={linkClass}>
+                  Ask a question
+                </button>
+              </li>
             </ul>
           </nav>
         </div>

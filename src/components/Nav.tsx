@@ -8,6 +8,7 @@ import { clinic } from "@/lib/site";
 import { useClinicStatus } from "@/lib/hooks";
 import Logo from "@/components/Logo";
 import { PhoneIcon } from "@/components/icons";
+import { useInertBehind } from "@/components/useInertBehind";
 
 interface MenuLink {
   href: string;
@@ -60,7 +61,7 @@ const menus: MenuGroup[] = [
     links: [
       { href: "/#doctors", label: "Our Doctors", description: "Meet Dr. Chen and Dr. Webb" },
       { href: "/#contact", label: "Contact & Hours", description: "Directions, phone, and hours" },
-      { href: "/accessibility", label: "Accessibility", description: "Our WCAG 2.1 AA commitment" },
+      { href: "/accessibility", label: "Accessibility", description: "Our WCAG 2.2 AA commitment" },
     ],
   },
 ];
@@ -122,6 +123,8 @@ export default function Nav() {
       document.removeEventListener("keydown", onKey);
     };
   }, [openMenu, drawerOpen]);
+
+  useInertBehind(drawerOpen, () => [navRef.current?.closest("header")]);
 
   // Lock page scroll behind the mobile drawer.
   useEffect(() => {
